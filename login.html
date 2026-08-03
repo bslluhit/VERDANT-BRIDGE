@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login · Verdant Bridge Africa</title>
+  <!-- Font Awesome Icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #f0f5f2; /* Soft light mint/green background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .auth-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      padding: 40px 35px;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0, 40, 20, 0.08);
+      border: 1px solid #eef5f2;
+    }
+
+    /* Header & Logo */
+    .auth-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .auth-logo {
+      max-width: 120px;
+      margin: 0 auto 15px auto;
+      display: block;
+    }
+
+    .auth-header h1 {
+      font-family: 'Georgia', serif;
+      font-size: 2.2rem;
+      color: #0f2b1e;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .auth-header p {
+      color: #5b7b72;
+      font-size: 0.95rem;
+    }
+
+    /* Toggle Buttons (Login / Sign Up) */
+    .auth-toggle {
+      display: flex;
+      background-color: #eff5f2;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 25px;
+    }
+
+    .auth-toggle button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #4b6b64;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .auth-toggle button.active {
+      background: #ffffff;
+      color: #0f2b1e;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .auth-toggle button:hover:not(.active) {
+      color: #1f6d5c;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1e2b2c;
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      border: 1px solid #dce8e3;
+      border-radius: 12px;
+      padding: 0 16px;
+      background: #fcfdfd;
+      transition: border-color 0.2s;
+    }
+
+    .input-wrapper:focus-within {
+      border-color: #2d6a4f;
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+    }
+
+    .input-wrapper i {
+      color: #8ca39b;
+      font-size: 1.1rem;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 16px 0 16px 12px;
+      font-size: 1rem;
+      color: #1e2b2c;
+      outline: none;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #a9bfb6;
+    }
+
+    /* Forgot Password */
+    .forgot-password {
+      text-align: right;
+      margin-top: -10px;
+      margin-bottom: 25px;
+    }
+
+    .forgot-password a {
+      color: #4b6b64;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .forgot-password a:hover {
+      color: #2d6a4f;
+    }
+
+    /* Submit Button (Gradient) */
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e5a46 0%, #6aa841 100%);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(45, 106, 79, 0.3);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    /* Back to Home Link */
+    .back-home {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .back-home a {
+      color: #5b7b72;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .back-home a:hover {
+      color: #1f6d5c;
+    }
+
+    /* Hide/Show Logic */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .auth-card {
+        padding: 30px 20px;
+      }
+      .auth-header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-card">
+    
+    <!-- Header & Logo -->
+    <div class="auth-header">
+      <!-- Use your existing logo.png here -->
+      <img src="logo.png" alt="Verdant Bridge Africa" class="auth-logo">
+      <h1>Welcome</h1>
+      <p>Sign in to your account or create a new one</p>
+    </div>
+
+    <!-- Toggle Buttons -->
+    <div class="auth-toggle">
+      <button id="btn-login" class="active" onclick="switchForm('login')">Login</button>
+      <button id="btn-signup" onclick="switchForm('signup')">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="login-form">
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <div class="input-wrapper">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="login-email" placeholder="your@email.com" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="login-password" placeholder="••••••••" required>
+        </div>
+      </div>
+
+      <div class="forgot-password">
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        Sign In <i class="fas fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <!-- SIGN UP FORM (Hidden by Default) -->
+    <form id="signup-form" class="hidden">
+      <div class="form-group">
+        <label for="signup-name">Full Name</label>
+        <div class="input-wrapper">
+          <i class="fas fa-user"></i>
+          <input type="text" id="signup-name" placeholder="John Doe" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="signup-email">Email</label>
+        <div class="input-wrapper">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="signup-email" placeholder="your@email.com" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="signup-password">Password</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="signup-password" placeholder="Create a strong password" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="signup-confirm">Confirm Password</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="signup-confirm" placeholder="Re-enter password" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        Create Account <i class="fas fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <!-- Back Link -->
+    <div class="back-home">
+      <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+  </div>
+
+  <!-- JavaScript to toggle forms -->
+  <script>
+    function switchForm(type) {
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const btnLogin = document.getElementById('btn-login');
+      const btnSignup = document.getElementById('btn-signup');
+
+      if (type === 'login') {
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+        btnLogin.classList.add('active');
+        btnSignup.classList.remove('active');
+      } else {
+        loginForm.classList.add('hidden');
+        signupForm.classList.remove('hidden');
+        btnLogin.classList.remove('active');
+        btnSignup.classList.add('active');
+      }
+    }
+
+    // Prevent forms from actually submitting/refreshing (since this is a static demo)
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Login functionality would happen here!');
+    });
+
+    document.getElementById('signup-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Sign Up functionality would happen here!');
+    });
+  </script>
+
+</body>
+</html>
