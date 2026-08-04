@@ -20,10 +20,17 @@
 
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-      background: #fafaf7;
+      /* FULL BACKGROUND IMAGE - DARKENED OVERLAY FOR READABILITY */
+      background: linear-gradient(rgba(30, 35, 30, 0.65), rgba(30, 35, 30, 0.65)), 
+                  url('farm-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed; 
+      background-repeat: no-repeat;
       color: #1e2b2c;
       line-height: 1.5;
-      padding-top: 105px; 
+      padding-top: 120px; 
+      min-height: 100vh;
     }
 
     .container {
@@ -32,35 +39,43 @@
       padding: 0 2rem;
     }
 
-    /* ----- header / nav ----- */
+    /* ----- header / nav (SHRINKING ON SCROLL) ----- */
     .navbar {
       display: flex;
       justify-content: space-between; 
       align-items: center;
-      padding: 1rem 2rem; 
+      padding: 1rem 2rem; /* Base padding - Tall */
       flex-wrap: wrap;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      border-bottom: none; 
       
-      /* MAKING IT CONSTANT AT THE TOP */
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      background-color: #ffffff; 
+      background-color: transparent; 
       z-index: 9999; 
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+      box-shadow: none;
+      transition: all 0.3s ease; /* Smooth shrink animation */
     }
 
-    .logo-container {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
+    /* SCROLLED STATE - BECOMES WHITE AND SHRINKS DRASTICALLY */
+    .navbar.scrolled {
+      background-color: #ffffff; /* Solid White */
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08); /* Adds shadow */
+      padding: 0.3rem 2rem; /* Drastically reduces padding to make bar slimmer */
     }
 
+    /* LOGO SHRINK LOGIC */
     .logo-img {
-      height: 85px; 
+      height: 100px; 
       width: auto;
       display: block;
+      transition: height 0.3s ease;
+    }
+    
+    /* When scrolled, make logo much smaller to shrink the bar height */
+    .navbar.scrolled .logo-img {
+      height: 40px;
     }
 
     .logo-text { display: none; }
@@ -74,42 +89,74 @@
       margin-left: auto; 
     }
 
+    /* NAV LINK COLOR TO WHITE ON TRANSPARENT, DARK ON SCROLLED */
     .nav-links a {
       text-decoration: none;
-      color: #2d4241;
+      color: #ffffff; 
       font-weight: 500;
       font-size: 0.95rem;
-      transition: color 0.15s;
+      transition: color 0.3s ease, font-size 0.3s ease;
       cursor: pointer; 
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
-    .nav-links a:hover { color: #1f6d5c; }
+    .nav-links a:hover { color: #2d6a4f; }
+    
+    /* Change link color to green/black when scrolled and shrink slightly */
+    .navbar.scrolled .nav-links a {
+      color: #1e462b;
+      text-shadow: none;
+      font-size: 0.85rem; /* Smaller text on scroll */
+    }
 
+    /* BUTTONS */
     .btn-login-outline {
-      border: 1.5px solid #b0cbc3;
+      border: 1.5px solid #ffffff;
       background: transparent;
-      padding: 0.45rem 1.2rem;
+      padding: 0.5rem 1.2rem;
       border-radius: 40px;
       font-weight: 600;
       font-size: 0.9rem;
-      color: #4d6b64;
-      transition: 0.15s;
+      color: #ffffff;
+      transition: all 0.3s ease;
       cursor: pointer;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
     }
-    .btn-login-outline:hover { border-color: #1f6d5c; color: #1f6d5c; background: #f6faf8; }
+    
+    /* Update button colors and shrink on scroll */
+    .navbar.scrolled .btn-login-outline {
+      border-color: #1e462b;
+      color: #1e462b;
+      text-shadow: none;
+      padding: 0.25rem 1rem; /* Shrink button padding */
+      font-size: 0.8rem;    /* Shrink button font */
+    }
+    .btn-login-outline:hover { border-color: #2d6a4f; color: #2d6a4f; background: rgba(255, 255, 255, 0.8); }
+    .navbar.scrolled .btn-login-outline:hover { background: rgba(45, 106, 79, 0.05); }
 
     .btn-outline {
-      border: 1.5px solid #1f6d5c;
+      border: 1.5px solid #ffffff;
       background: transparent;
-      padding: 0.45rem 1.2rem;
+      padding: 0.5rem 1.2rem;
       border-radius: 40px;
       font-weight: 600;
       font-size: 0.9rem;
-      color: #1f6d5c;
-      transition: 0.15s;
+      color: #ffffff;
+      transition: all 0.3s ease;
       cursor: pointer; 
+      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
     }
     .btn-outline i { margin-right: 0.4rem; }
-    .btn-outline:hover { background: #1f6d5c; color: white; }
+
+    /* Update button colors and shrink on scroll */
+    .navbar.scrolled .btn-outline {
+      border-color: #1e462b;
+      color: #1e462b;
+      text-shadow: none;
+      padding: 0.25rem 1rem; /* Shrink button padding */
+      font-size: 0.8rem;    /* Shrink button font */
+    }
+    .btn-outline:hover { background: #ffffff; color: #2d6a4f; }
+    .navbar.scrolled .btn-outline:hover { background: #2d6a4f; color: white; }
 
     /* ----- MOBILE MENU TOGGLER (HAMBURGER) ----- */
     .menu-toggle {
@@ -118,46 +165,51 @@
       cursor: pointer;
       padding: 5px;
       margin-left: auto;
-      z-index: 10001; /* Ensure it's above the overlay */
+      z-index: 10001; 
     }
     
     .menu-toggle span {
       display: block;
       width: 25px;
       height: 3px;
-      background-color: #2d4241;
+      background-color: #ffffff; 
       margin: 4px 0;
       transition: 0.4s;
       border-radius: 2px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    
+    /* Hamburger turns dark on scroll */
+    .navbar.scrolled .menu-toggle span {
+      background-color: #1e462b;
+      box-shadow: none;
     }
 
     /* ----- ELEGANT SIDE DRAWER (SLIDE-IN MENU) ----- */
     .side-drawer {
       position: fixed;
       top: 0;
-      right: -100%; /* Hidden off screen */
+      right: -100%; 
       width: 320px;
       max-width: 85%;
       height: 100vh;
-      background-color: #ffffff;
+      background-color: rgba(250, 250, 247, 0.98); 
       z-index: 10000;
-      box-shadow: -10px 0 30px rgba(0,0,0,0.08); /* Softer, more professional shadow */
-      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Smooth Slide-In Easing */
+      box-shadow: -10px 0 30px rgba(0,0,0,0.08);
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       padding: 30px 25px;
       display: flex;
       flex-direction: column;
       gap: 5px;
-      border-top-left-radius: 20px; /* Modern rounded corners */
+      border-top-left-radius: 20px;
       border-bottom-left-radius: 20px;
-      /* MAKES THE MENU SCROLLABLE ON SMALL SCREENS */
       overflow-y: auto; 
     }
 
     .side-drawer.open {
-      right: 0; /* Slide in */
+      right: 0; 
     }
 
-    /* Close Button (X) */
     .close-btn {
       align-self: flex-end;
       font-size: 1.6rem;
@@ -165,7 +217,7 @@
       cursor: pointer;
       margin-bottom: 20px;
       transition: 0.3s ease;
-      background: #f6faf8;
+      background: #eaf6f2;
       width: 40px;
       height: 40px;
       display: flex;
@@ -175,28 +227,27 @@
     }
     .close-btn:hover {
       color: #1f6d5c;
-      background: #eaf6f2;
+      background: #d1e8df;
       transform: rotate(90deg);
     }
 
     .side-drawer a {
       text-decoration: none;
-      color: #2d4241;
+      color: #1e462b;
       font-size: 1.1rem;
       font-weight: 500;
       padding: 14px 15px;
-      border-radius: 12px; /* Softer border radii */
+      border-radius: 12px;
       transition: all 0.2s ease;
       cursor: pointer;
     }
     
     .side-drawer a:hover {
-      background-color: #f0f7f4;
-      color: #1f6d5c;
-      padding-left: 20px; /* Subtle micro-animation on hover */
+      background-color: #eaf6f2;
+      color: #2d6a4f;
+      padding-left: 20px;
     }
 
-    /* Mobile Buttons inside the side drawer */
     .side-drawer .btn-login-outline,
     .side-drawer .btn-outline {
       display: flex;
@@ -215,12 +266,12 @@
       left: 0;
       width: 100%;
       height: 100vh;
-      background-color: rgba(15, 43, 30, 0.6); /* Dark greenish tint for elegance */
+      background-color: rgba(15, 43, 30, 0.6);
       z-index: 9999;
       opacity: 0;
       visibility: hidden;
       transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      backdrop-filter: blur(2px); /* Blurs the background slightly for a premium feel */
+      backdrop-filter: blur(2px);
     }
     
     .overlay.open {
@@ -245,7 +296,7 @@
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      background-color: #e6f0ec;
+      background-color: rgba(230, 240, 236, 0.9);
       color: #2d6a4f;
       padding: 8px 16px;
       border-radius: 50px;
@@ -259,14 +310,14 @@
     .hero-headline {
       font-size: 3.5rem;
       line-height: 1.1;
-      color: #0f2b1e;
+      color: #ffffff; 
       font-weight: 600;
       margin-bottom: 25px;
       letter-spacing: -0.02em;
     }
 
     .hero-headline .highlight {
-      color: #2d6a4f;
+      color: #ffffff; 
       position: relative;
       display: inline-block;
     }
@@ -278,16 +329,17 @@
       bottom: 5px;
       width: 100%;
       height: 2px;
-      background-color: #52b788;
+      background-color: #ffffff; 
       opacity: 0.6;
     }
 
     .hero-subtext {
       font-size: 1.2rem;
-      color: #4b5563;
+      color: #ffffff;
       line-height: 1.6;
       max-width: 600px;
       margin-bottom: 40px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
 
     .hero-actions {
@@ -316,13 +368,14 @@
     .btn-secondary {
       display: inline-flex;
       align-items: center;
-      color: #2d6a4f;
+      color: #ffffff; 
       text-decoration: none;
       font-weight: 500;
       font-size: 1rem;
       cursor: pointer; 
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
-    .btn-secondary:hover { text-decoration: underline; }
+    .btn-secondary:hover { text-decoration: underline; color: #2d6a4f; }
     .btn-secondary svg { margin-right: 8px; width: 16px; height: 16px; }
 
     /* ----- mission & story section ----- */
@@ -336,12 +389,12 @@
     }
 
     .mission-card {
-      background: white;
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 28px;
       padding: 2.5rem 2.2rem;
       box-shadow: 0 8px 20px rgba(0, 20, 16, 0.04);
       transition: 0.2s;
-      border: 1px solid #f0f7f4;
+      border: 1px solid rgba(240, 247, 244, 0.8);
       cursor: default;
     }
     .mission-card:hover { box-shadow: 0 12px 28px rgba(26, 80, 68, 0.06); }
@@ -417,16 +470,18 @@
       font-size: 2.8rem;
       font-weight: 600;
       letter-spacing: -0.02em;
-      color: #0f2b29;
+      color: #ffffff; 
       margin-bottom: 1rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
     .what-we-do .intro-p {
       font-size: 1.15rem;
-      color: #2b4644;
+      color: #ffffff; 
       max-width: 900px;
       margin-bottom: 2.8rem;
       line-height: 1.6;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
 
     .services-grid {
@@ -436,10 +491,10 @@
     }
 
     .service-card {
-      background: white;
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 20px;
       padding: 2rem 2rem 2.2rem 2rem;
-      border: 1px solid #f0f7f4;
+      border: 1px solid rgba(240, 247, 244, 0.8);
       box-shadow: 0 6px 16px rgba(0, 20, 16, 0.03);
       transition: 0.2s;
       display: flex;
@@ -506,13 +561,13 @@
       letter-spacing: 1px;
     }
 
-    /* ----- OUR IMPACT SECTION (EXPANDED) ----- */
+    /* ----- OUR IMPACT SECTION (TRANSPARENT) ----- */
     .impact-section-wrapper {
-      background-color: #f9fafb;
+      background-color: transparent; 
       padding: 80px 20px;
       width: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      border-top: 1px solid #e2eee9;
+      border-top: 1px solid rgba(226, 238, 233, 0.5);
     }
 
     .impact-container {
@@ -526,19 +581,21 @@
     }
 
     .impact-header h2 {
-      color: #1e462b;
+      color: #ffffff; 
       font-size: 3rem;
       margin: 0 0 20px 0;
       font-weight: 500;
       letter-spacing: -0.02em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
     .impact-header p {
-      color: #4b5563;
+      color: #ffffff; 
       font-size: 1.1rem;
       max-width: 800px;
       margin: 0 auto;
       line-height: 1.6;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
 
     .impact-grid {
@@ -549,7 +606,7 @@
     }
 
     .impact-box {
-      background-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.92);
       border-radius: 16px;
       padding: 40px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
@@ -578,7 +635,7 @@
     }
 
     .impact-box p {
-      color: #4b5563;
+      color: #2f4d49;
       font-size: 1rem;
       line-height: 1.6;
       margin-bottom: 15px;
@@ -617,7 +674,7 @@
 
     /* Measuring Our Impact Styling */
     .measuring-impact-wrapper {
-      background-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.92);
       border-radius: 16px;
       padding: 50px 40px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
@@ -673,12 +730,12 @@
     }
 
     .impact-commitment-box {
-      background-color: #f0f8f5;
+      background-color: rgba(240, 248, 245, 0.92);
       border-radius: 16px;
       padding: 40px;
       margin-top: 30px;
       text-align: center;
-      border: 1px solid #e2eee9;
+      border: 1px solid rgba(226, 238, 233, 0.5);
     }
 
     .impact-commitment-box h3 {
@@ -697,13 +754,13 @@
       max-width: 900px;
     }
 
-    /* ----- PARTNERS SECTION ----- */
+    /* ----- PARTNERS SECTION (TRANSPARENT BACKGROUND, WHITE TEXT) ----- */
     .partners-section-wrapper {
-      background-color: #f6faf8;
+      background-color: transparent; 
       padding: 80px 20px;
       width: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      border-top: 1px solid #e2eee9;
+      border-top: 1px solid rgba(226, 238, 233, 0.5);
     }
 
     .partners-container {
@@ -713,19 +770,21 @@
     }
 
     .partners-header h2 {
-      color: #1e462b;
+      color: #ffffff; 
       font-size: 3rem;
       margin: 0 0 20px 0;
       font-weight: 500;
       letter-spacing: -0.02em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
     .partners-header p {
-      color: #4b5563;
+      color: #ffffff; 
       font-size: 1.1rem;
       max-width: 800px;
       margin: 0 auto 40px auto;
       line-height: 1.6;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
     }
 
     .partners-subsection {
@@ -735,34 +794,38 @@
     }
 
     .partners-subsection h3 {
-      color: #1e462b;
+      color: #ffffff; 
       font-size: 1.8rem;
       margin-bottom: 30px;
       text-align: center;
       font-weight: 500;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
     }
 
     .partners-subsection h4 {
-      color: #0f2b29;
+      color: #ffffff; 
       font-size: 1.2rem;
       margin-bottom: 8px;
       font-weight: 600;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
     }
 
     .partners-subsection p {
-      color: #4b5563;
+      color: #ffffff; 
       font-size: 1rem;
       line-height: 1.6;
       margin-bottom: 20px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
 
     .partners-list {
       list-style: none;
       padding: 0;
       margin: 0;
-      color: #4b5563;
+      color: #ffffff; 
       font-size: 1rem;
       line-height: 2;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
 
     .partners-list li {
@@ -772,7 +835,7 @@
     
     .partners-list li::before {
       content: "•";
-      color: #2d6a4f;
+      color: #81cca6;
       font-weight: bold;
       position: absolute;
       left: 0;
@@ -780,11 +843,12 @@
 
     .partners-divider {
       display: block;
-      color: #b0cbc3;
+      color: #ffffff;
       margin: 40px 0;
       font-weight: 300;
       letter-spacing: 2px;
       text-align: center;
+      opacity: 0.6;
     }
 
     .partners-cta-box {
@@ -794,26 +858,28 @@
     }
 
     .partners-cta-box h3 {
-      color: #1e462b;
+      color: #ffffff; 
       font-size: 1.8rem;
       margin-bottom: 20px;
       font-weight: 500;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
     }
 
     .partners-cta-box p {
-      color: #4b5563;
+      color: #ffffff; 
       font-size: 1.05rem;
       line-height: 1.6;
       margin-bottom: 30px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
 
-    /* ----- TRAINING & ONBOARDING SECTION ----- */
+    /* ----- TRAINING & ONBOARDING SECTION (TRANSPARENT) ----- */
     .training-section-wrapper {
-      background-color: #ffffff;
+      background-color: transparent; 
       padding: 80px 20px;
       width: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      border-top: 1px solid #e2eee9;
+      border-top: 1px solid rgba(226, 238, 233, 0.5);
     }
 
     .training-container {
@@ -823,19 +889,21 @@
     }
 
     .training-header h2 {
-      color: #1e462b;
+      color: #ffffff; 
       font-size: 3rem;
       margin: 0 0 20px 0;
       font-weight: 500;
       letter-spacing: -0.02em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
     .training-header p {
-      color: #4b5563;
+      color: #ffffff; 
       font-size: 1.1rem;
       max-width: 700px;
       margin: 0 auto 40px auto;
       line-height: 1.6;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
 
     .training-grid {
@@ -846,11 +914,11 @@
     }
 
     .training-card {
-      background: #f9fafb;
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 16px;
       padding: 40px;
       text-align: left;
-      border: 1px solid #e5e7eb;
+      border: 1px solid rgba(229, 231, 235, 0.5);
       transition: 0.3s;
     }
 
@@ -872,9 +940,9 @@
       margin: 0;
     }
 
-    /* ----- INSIGHTS & INNOVATION SECTION ----- */
+    /* ----- INSIGHTS & INNOVATION SECTION (GREEN TEXT) ----- */
     .insights-section-wrapper {
-      background-color: #ffffff;
+      background-color: transparent; 
       padding: 80px 20px;
       width: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -891,19 +959,21 @@
     }
 
     .insights-header h2 {
-      color: #1e462b;
+      color: #ffffff; 
       font-size: 3rem;
       margin: 0 0 20px 0;
       font-weight: 500;
       letter-spacing: -0.02em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
     .insights-header p {
-      color: #4b5563;
+      color: #ffffff; 
       font-size: 1.1rem;
       max-width: 900px;
       margin: 0 auto;
       line-height: 1.6;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
 
     .insights-grid {
@@ -913,8 +983,8 @@
     }
 
     .insight-category {
-      background-color: #f9fafb;
-      border: 1px solid #e5e7eb;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(229, 231, 235, 0.5);
       border-radius: 16px;
       padding: 30px;
       transition: 0.3s;
@@ -927,7 +997,7 @@
     }
 
     .insight-category h3 {
-      color: #1e462b;
+      color: #1e462b; /* GREEN TEXT */
       font-size: 1.2rem;
       font-weight: 600;
       margin-bottom: 15px;
@@ -937,7 +1007,7 @@
     }
     
     .insight-category h3 i {
-      color: #2d6a4f;
+      color: #1e462b;
       font-size: 1rem;
     }
 
@@ -948,11 +1018,11 @@
     }
 
     .insight-category ul li {
-      color: #4b5563;
+      color: #1e462b; /* GREEN TEXT */
       font-size: 0.95rem;
       line-height: 1.6;
       padding: 4px 0;
-      border-bottom: 1px dashed #e5e7eb;
+      border-bottom: 1px dashed rgba(229, 231, 235, 0.5);
     }
     
     .insight-category ul li:last-child {
@@ -968,12 +1038,13 @@
       margin-left: 0;
     }
 
-    /* ----- OUR VALUES SECTION ----- */
+    /* ----- OUR VALUES SECTION (TRANSPARENT) ----- */
     .values-section-wrapper {
-      background-color: #316650; 
+      background-color: transparent; 
       padding: 80px 20px;
       width: 100%;
       font-family: 'Georgia', serif;
+      border-top: 1px solid rgba(226, 238, 233, 0.5);
     }
 
     .values-container {
@@ -983,19 +1054,21 @@
     }
 
     .values-header h2 {
-      color: #ffffff;
+      color: #ffffff; 
       font-size: 3.2rem;
       margin: 0 0 15px 0;
       font-weight: normal;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
     .values-header p {
-      color: #b8d5c9;
+      color: #ffffff; 
       font-family: sans-serif;
       font-size: 1.1rem;
       max-width: 700px;
       margin: 0 auto 60px auto;
       line-height: 1.6;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
 
     .values-grid {
@@ -1005,8 +1078,8 @@
     }
 
     .value-card {
-      background-color: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      background-color: rgba(255, 255, 255, 0.92); 
+      border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 20px;
       padding: 40px;
       text-align: left;
@@ -1014,12 +1087,12 @@
     }
     
     .value-card:hover {
-      background-color: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.98);
+      transform: translateY(-3px);
     }
 
     .value-card h3 {
-      color: #81cca6;
+      color: #1e462b; 
       font-family: 'Georgia', serif;
       font-size: 1.8rem;
       font-weight: normal;
@@ -1027,46 +1100,47 @@
     }
 
     .value-card p {
-      color: #e2efea;
+      color: #2f4d49; 
       font-family: sans-serif;
       font-size: 1rem;
       line-height: 1.7;
       margin: 0;
     }
 
-    /* ----- CTA SECTION ----- */
+    /* ----- CTA SECTION (TRANSPARENT) ----- */
     .cta-section-wrapper {
-      background-color: #fafaf7;
+      background-color: transparent; 
       padding: 80px 20px;
       width: 100%;
+      border-top: 1px solid rgba(226, 238, 233, 0.5);
     }
 
     .cta-container {
       max-width: 950px;
       margin: 0 auto;
-      background-color: #e4efe9; 
-      border-radius: 40px;
+      background-color: transparent; 
       padding: 70px 40px;
       text-align: center;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
     }
 
     .cta-container h2 {
       font-family: 'Georgia', serif;
-      color: #1e462b;
+      color: #ffffff; 
       font-size: 3.2rem;
       font-weight: normal;
       line-height: 1.2;
       margin: 0 0 20px 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
     .cta-container p {
-      color: #2d4241;
+      color: #ffffff; 
       font-family: sans-serif;
       font-size: 1.15rem;
       max-width: 650px;
       margin: 0 auto 40px auto;
       line-height: 1.6;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
 
     .cta-actions {
@@ -1097,8 +1171,8 @@
       display: inline-flex;
       align-items: center;
       background-color: transparent;
-      border: 2px solid #1e462b;
-      color: #1e462b;
+      border: 2px solid #ffffff;
+      color: #ffffff;
       padding: 14px 32px;
       border-radius: 10px;
       text-decoration: none;
@@ -1106,10 +1180,11 @@
       font-size: 1.1rem;
       transition: all 0.3s ease;
       cursor: pointer; 
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
     .cta-btn-outline:hover {
-      background-color: #1e462b;
-      color: white;
+      background-color: #ffffff;
+      color: #1e462b;
     }
 
     /* ----- Footer ----- */
@@ -1118,12 +1193,13 @@
       justify-content: flex-end;
       padding: 1.8rem 0 3rem 0;
       margin-top: 1rem;
-      color: #4d6b64;
+      color: #ffffff; 
       font-weight: 400;
       font-size: 0.9rem;
       letter-spacing: 0.3px;
       align-items: center;
       gap: 0.5rem;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
 
     /* ----- RESPONSIVENESS ----- */
@@ -1143,8 +1219,6 @@
       .training-grid { grid-template-columns: 1fr; }
       .values-grid { grid-template-columns: 1fr; }
       .values-header h2 { font-size: 2.5rem; }
-      .cta-container h2 { font-size: 2.5rem; }
-      .cta-container { padding: 50px 30px; }
     }
 
     @media (max-width: 1050px) {
@@ -1174,12 +1248,15 @@
         padding: 0 10px;
       }
       
-      .logo-img { height: 65px; } /* Smaller on tablets */
+      .logo-img { height: 75px; } 
+      .navbar.scrolled .logo-img { height: 35px; } /* Even smaller on mobile scroll */
       
       .insights-grid {
         grid-template-columns: 1fr;
       }
-      body { padding-top: 80px; }
+      body { padding-top: 90px; }
+      .cta-container h2 { font-size: 2.5rem; }
+      .cta-container p { font-size: 1rem; }
     }
 
     @media (max-width: 640px) {
@@ -1196,8 +1273,9 @@
       .cta-btn-solid, .cta-btn-outline { width: 100%; justify-content: center; }
       .measuring-impact-wrapper { padding: 30px 20px; }
       .impact-commitment-box { padding: 30px 20px; }
-      body { padding-top: 130px; }
-      .logo-img { height: 55px; } /* Smaller on mobile */
+      body { padding-top: 140px; }
+      .logo-img { height: 65px; } 
+      .navbar.scrolled .logo-img { height: 30px; }
       .side-drawer { width: 280px; }
     }
 
@@ -1216,8 +1294,8 @@
 <body>
   <div class="container">
 
-    <!-- Navigation -->
-    <header class="navbar">
+    <!-- Navigation (NOW SHRINKS DRASTICALLY ON SCROLL) -->
+    <header class="navbar" id="navbar">
       <a href="#home" class="logo-container">
         <img src="logo.png" alt="Verdant Bridge Africa Limited" class="logo-img">
         <span class="logo-text">Verdant Bridge</span>
@@ -1310,7 +1388,8 @@
           We partner with manufacturers, retailers, and farmers to create resilient 
           value chains that benefit all stakeholders.
         </p>
-        <a href="#contact" class="link-arrow">
+        <!-- LINK UPDATED TO OUR-MISSION.HTML -->
+        <a href="our-mission.html" class="link-arrow">
           Learn more <i class="fas fa-arrow-right"></i>
         </a>
       </div>
@@ -1496,7 +1575,7 @@
       </div>
     </section>
 
-    <!-- 4. OUR IMPACT (EXPANDED WITH DETAILS) (ID: impact) -->
+    <!-- 4. OUR IMPACT (BACKGROUND REMOVED) (ID: impact) -->
     <div class="impact-section-wrapper" id="impact">
       <div class="impact-container">
         
@@ -1620,7 +1699,7 @@
       </div>
     </div>
 
-    <!-- 5. PARTNERS (ID: partners) -->
+    <!-- 5. PARTNERS (TRANSPARENT, WHITE TEXT) (ID: partners) -->
     <div class="partners-section-wrapper" id="partners">
       <div class="partners-container">
         
@@ -1679,13 +1758,13 @@
         <div class="partners-cta-box">
           <h3>Become a Partner</h3>
           <p>We welcome partnerships with organizations committed to advancing agriculture across Africa through innovation, collaboration, and sustainable market development.</p>
-          <p style="font-weight: 500; color: #1e462b;">Let’s build stronger agricultural markets together.</p>
+          <p style="font-weight: 500; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.4);">Let’s build stronger agricultural markets together.</p>
         </div>
 
       </div>
     </div>
 
-    <!-- 6. TRAINING & ONBOARDING (ID: training) -->
+    <!-- 6. TRAINING & ONBOARDING (TRANSPARENT) (ID: training) -->
     <div class="training-section-wrapper" id="training">
       <div class="training-container">
         
@@ -1716,7 +1795,7 @@
       </div>
     </div>
 
-    <!-- 7. INSIGHTS & INNOVATION (ID: insights) -->
+    <!-- 7. INSIGHTS & INNOVATION (GREEN TEXT) (ID: insights) -->
     <div class="insights-section-wrapper" id="insights">
       <div class="insights-container">
         
@@ -1802,7 +1881,7 @@
       </div>
     </div>
 
-    <!-- 8. OUR VALUES (ID: contact) -->
+    <!-- 8. OUR VALUES (TRANSPARENT) (ID: contact) -->
     <div class="values-section-wrapper" id="contact">
       <div class="values-container">
         <div class="values-header">
@@ -1831,17 +1910,17 @@
       </div>
     </div>
 
-    <!-- 9. CTA SECTION -->
+    <!-- 9. CTA SECTION (TRANSPARENT) -->
     <div class="cta-section-wrapper">
       <div class="cta-container">
         <h2>Ready to Transform<br>Agricultural Markets?</h2>
         <p>Join us in building stronger agricultural markets across Africa. Whether you're a manufacturer, retailer, or farmer, we're here to support your growth.</p>
         
         <div class="cta-actions">
-          <a href="#contact" class="cta-btn-solid">
+          <a href="login.html" class="cta-btn-solid">
             Get Started <i class="fas fa-arrow-right"></i>
           </a>
-          <a href="#contact" class="cta-btn-outline">
+          <a href="login.html" class="cta-btn-outline">
             Learn More
           </a>
         </div>
@@ -1866,6 +1945,16 @@
       document.getElementById("sideDrawer").classList.remove("open");
       document.getElementById("overlay").classList.remove("open");
     }
+
+    /* JAVASCRIPT FOR SHRINKING NAVBAR ON SCROLL */
+    window.addEventListener('scroll', function() {
+      var navbar = document.getElementById("navbar");
+      if (window.scrollY > 50) { /* If scrolled down 50px */
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
   </script>
 
 </body>

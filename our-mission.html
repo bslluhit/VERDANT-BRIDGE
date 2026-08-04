@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Mission · Verdant Bridge Africa</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      /* DARKENED BACKGROUND IMAGE */
+      background: linear-gradient(rgba(30, 35, 30, 0.65), rgba(30, 35, 30, 0.65)), 
+                  url('farm-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed; 
+      background-repeat: no-repeat;
+      color: #1e2b2c;
+      line-height: 1.6;
+      padding-top: 120px; 
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ----- NAVIGATION (SHRINKING ON SCROLL) ----- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem; /* Base padding - Tall */
+      flex-wrap: wrap;
+      border-bottom: 1px solid transparent; 
+      
+      /* MAKING IT STICKY & TRANSPARENT */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: transparent; 
+      z-index: 1000;
+      box-shadow: none;
+      transition: all 0.3s ease;
+    }
+
+    /* SCROLLED STATE - BECOMES WHITE AND SHRINKS DRASTICALLY */
+    .navbar.scrolled {
+      background-color: #ffffff; /* Solid White */
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08); /* Adds shadow */
+      padding: 0.3rem 2rem; /* Drastically reduces padding */
+      border-bottom: 1px solid #e2eee9;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 100px; 
+      width: auto;
+      display: block;
+      transition: height 0.3s ease;
+    }
+    
+    /* When scrolled, make logo much smaller to shrink the bar height */
+    .navbar.scrolled .logo-img {
+      height: 40px;
+    }
+
+    .logo-text { display: none; }
+
+    /* ----- DESKTOP NAV LINKS ----- */
+    .nav-links {
+      display: flex;
+      gap: 1.5rem; 
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #ffffff; 
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s ease, font-size 0.3s ease;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .nav-links a:hover { color: #2d6a4f; }
+    
+    /* Change link color to green/black when scrolled and shrink slightly */
+    .navbar.scrolled .nav-links a {
+      color: #1e462b;
+      text-shadow: none;
+      font-size: 0.85rem; /* Smaller text on scroll */
+    }
+
+    /* --- UPDATED GET STARTED BUTTON --- */
+    .btn-outline {
+      border: 1.5px solid #ffffff;
+      background: transparent;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #ffffff;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .btn-outline i { margin-right: 0.4rem; }
+    
+    /* Update button colors and shrink on scroll */
+    .navbar.scrolled .btn-outline {
+      border-color: #1e462b;
+      color: #1e462b;
+      text-shadow: none;
+      padding: 0.25rem 1rem; /* Shrink button padding */
+      font-size: 0.8rem;    /* Shrink button font */
+    }
+    .btn-outline:hover { background: #ffffff; color: #2d6a4f; }
+    .navbar.scrolled .btn-outline:hover { background: #2d6a4f; color: white; }
+
+    /* ----- MOBILE MENU TOGGLER (HAMBURGER) ----- */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 5px;
+      margin-left: auto;
+      z-index: 10001; 
+    }
+    
+    .menu-toggle span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background-color: #ffffff; 
+      margin: 4px 0;
+      transition: 0.4s;
+      border-radius: 2px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    
+    /* Hamburger turns dark on scroll */
+    .navbar.scrolled .menu-toggle span {
+      background-color: #1e462b;
+      box-shadow: none;
+    }
+
+    /* ----- ELEGANT SIDE DRAWER (SLIDE-IN MENU) ----- */
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%; 
+      width: 320px;
+      max-width: 85%;
+      height: 100vh;
+      background-color: #fafaf7; 
+      z-index: 10000;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.08);
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 30px 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+      overflow-y: auto; 
+    }
+
+    .side-drawer.open {
+      right: 0; 
+    }
+
+    .close-btn {
+      align-self: flex-end;
+      font-size: 1.6rem;
+      color: #8ca39b;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: 0.3s ease;
+      background: #eaf6f2;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    .close-btn:hover {
+      color: #1f6d5c;
+      background: #d1e8df;
+      transform: rotate(90deg);
+    }
+
+    .side-drawer a {
+      text-decoration: none;
+      color: #1e462b;
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 14px 15px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    
+    .side-drawer a:hover {
+      background-color: #eaf6f2;
+      color: #2d6a4f;
+      padding-left: 20px;
+    }
+
+    .side-drawer .btn-outline {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+      border-radius: 50px;
+      text-align: center;
+      padding: 12px;
+      font-size: 1rem;
+      width: auto;
+      border: 1.5px solid #2d6a4f;
+      color: #2d6a4f;
+    }
+    .side-drawer .btn-outline:hover { background: #2d6a4f; color: white; }
+
+    /* Dark Overlay behind the menu */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-color: rgba(15, 43, 30, 0.6);
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(2px);
+    }
+    
+    .overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ----- MISSION PAGE CONTENT ----- */
+    .mission-content {
+      padding: 2rem 0 2rem 0;
+    }
+    
+    .mission-content h1 {
+      font-size: 3rem;
+      font-weight: 600;
+      color: #ffffff; 
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .mission-content h2 {
+      color: #ffffff; 
+      font-size: 1.8rem;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .mission-content p {
+      color: #ffffff; 
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .mission-content strong {
+      color: #ffffff; 
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* Styling for the Quote / Highlighted box */
+    .mission-highlight-box {
+      background-color: rgba(255, 255, 255, 0.12); /* TRANSLUCENT OVERLAY */
+      border-radius: 20px;
+      padding: 40px;
+      margin: 2.5rem 0;
+      border-left: 5px solid #ffffff; 
+    }
+
+    .mission-highlight-box h3 {
+      color: #ffffff; 
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .mission-highlight-box p {
+      color: #ffffff; 
+      margin-bottom: 0;
+      font-style: italic;
+      font-weight: 500;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .mission-content .flow-quote {
+      color: #ffffff; 
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 2rem 0;
+      padding: 1.5rem 2rem;
+      background: rgba(255, 255, 255, 0.12); /* TRANSLUCENT OVERLAY */
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* ----- FOOTER ----- */
+    .footer-note {
+      display: flex;
+      justify-content: flex-end;
+      padding: 1.8rem 0 3rem 0;
+      margin-top: 1rem;
+      color: #ffffff; 
+      font-weight: 400;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+      align-items: center;
+      gap: 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* ----- RESPONSIVENESS ----- */
+    @media (max-width: 1050px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .logo-img { height: 75px; } 
+      .navbar.scrolled .logo-img { height: 35px; } /* Even smaller on mobile scroll */
+      .mission-content h1 { font-size: 2.2rem; }
+      body { padding-top: 90px; }
+      .mission-highlight-box { padding: 30px 20px; }
+      .mission-content .flow-quote { font-size: 1rem; padding: 1.2rem; }
+    }
+
+    @media (max-width: 640px) {
+      .navbar { flex-direction: column; align-items: stretch; gap: 0.8rem; padding: 1rem; }
+      .nav-links { justify-content: space-between; }
+      .footer-note { justify-content: center; }
+      body { padding-top: 140px; }
+      .side-drawer { width: 280px; }
+      .logo-img { height: 65px; }
+      .navbar.scrolled .logo-img { height: 30px; }
+    }
+
+    a, .btn-outline, .nav-links a, .side-drawer a, .close-btn {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Navigation Bar (SHRINKS ON SCROLL) -->
+    <header class="navbar" id="navbar">
+      <a href="index.html" class="logo-container">
+        <img src="logo.png" alt="Verdant Bridge Africa Limited" class="logo-img">
+        <span class="logo-text">Verdant Bridge</span>
+      </a>
+
+      <!-- DESKTOP MENU (Hidden on Mobile) -->
+      <div class="nav-links">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#impact">Impact</a>
+        <a href="index.html#partners">Partners</a>
+        <a href="index.html#training">Training & Onboarding</a>
+        <a href="index.html#insights">Insights & Innovation</a>
+        <a href="index.html#contact">Contact</a>
+        
+        <!-- UPDATED: Unlinked from contact, now linked to login.html -->
+        <a href="login.html" class="btn-outline"><i class="fas fa-arrow-right"></i> Get Started</a>
+      </div>
+
+      <!-- MOBILE MENU TOGGLER (HAMBURGER ICON) -->
+      <div class="menu-toggle" onclick="openMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <!-- OVERLAY (Dark background behind the side menu) -->
+    <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+    <!-- ELEGANT SIDE DRAWER (Slide-in menu) -->
+    <div class="side-drawer" id="sideDrawer">
+      <div class="close-btn" onclick="closeMenu()">
+        <i class="fas fa-times"></i>
+      </div>
+      
+      <a href="index.html#home" onclick="closeMenu()">Home</a>
+      <a href="index.html#about" onclick="closeMenu()">About</a>
+      <a href="index.html#services" onclick="closeMenu()">Services</a>
+      <a href="index.html#impact" onclick="closeMenu()">Impact</a>
+      <a href="index.html#partners" onclick="closeMenu()">Partners</a>
+      <a href="index.html#training" onclick="closeMenu()">Training & Onboarding</a>
+      <a href="index.html#insights" onclick="closeMenu()">Insights & Innovation</a>
+      <a href="index.html#contact" onclick="closeMenu()">Contact</a>
+
+      <!-- UPDATED: Unlinked from contact, now linked to login.html -->
+      <a href="login.html" class="btn-outline" onclick="closeMenu()"><i class="fas fa-arrow-right"></i> Get Started</a>
+    </div>
+
+    <!-- The Updated Mission Text -->
+    <div class="mission-content">
+      <h1>Our Mission</h1>
+
+      <p>At Verdant Bridge Limited, we believe agriculture has always been more than an industry. It is where humanity meets hope—the foundation upon which civilizations have been built, communities have flourished, and generations have found purpose, nourishment, and prosperity. It feeds nations, strengthens economies, and reminds us that every harvest begins with a seed of possibility.</p>
+
+      <p>Yet despite its profound significance, agriculture has too often been overlooked, underestimated, and viewed as a profession of necessity rather than one of ambition. In doing so, we risk losing not only an industry, but a legacy of innovation, stewardship, and opportunity that has sustained humanity for centuries.</p>
+
+      <p>Verdant Bridge Limited was founded to help restore that vision.</p>
+
+      <!-- Highlighted Box -->
+      <div class="mission-highlight-box">
+        <h3>Our Mission Statement</h3>
+        <p>To restore agriculture to its rightful place as a source of dignity, innovation, prosperity, and hope by reconnecting people with its true value and unlocking the opportunities it holds for individuals, communities, and nations. We are committed to reawakening a belief in agriculture—not simply as a means of production, but as a calling capable of transforming lives, creating meaningful livelihoods, advancing innovation, and securing a sustainable future for generations to come.</p>
+      </div>
+
+      <p>We bring this mission to life by <strong>bridging the gap between global innovation and local opportunity</strong>. Through trusted partnerships with manufacturers, distributors, retailers, farmers, institutions, and development organizations, we strengthen agricultural markets, expand access to quality solutions, and cultivate resilient systems that empower businesses to grow and communities to thrive.</p>
+
+      <p><strong>Beyond building markets, we are building confidence.</strong> We seek to inspire a new generation of entrepreneurs, professionals, researchers, and leaders to see agriculture not as a last resort, but as one of the world’s greatest frontiers for enterprise, innovation, environmental stewardship, and economic transformation. We believe that when people are equipped with knowledge, connected through meaningful partnerships, and empowered with opportunity, they become catalysts for lasting change.</p>
+
+      <p>Every relationship we nurture, every market we develop, and every initiative we pursue is guided by <strong>integrity, collaboration, sustainability, and a commitment to creating long-term value</strong>. We measure our success not only by stronger value chains or expanding markets, but by the lives transformed, the opportunities created, and the confidence restored in one of humanity’s oldest and most essential callings.</p>
+
+      <!-- Visual Highlighted Quote -->
+      <div class="flow-quote">
+        <i class="fas fa-quote-left" style="color: #2d6a4f; margin-right: 10px;"></i>
+        We envision a future where agriculture is once again regarded with pride—where young people choose it with ambition, innovators shape its future with courage, farmers are recognized as leaders of progress, and communities prosper because of its strength.
+      </div>
+
+      <p>Because we believe that <strong>when agriculture flourishes, people flourish; when people flourish, communities flourish; and when communities flourish, nations flourish.</strong></p>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-note">
+      <i class="fas fa-seedling" style="color: #2d6a4f;"></i> &copy; 2026 Verdant Bridge Africa Limited. All rights reserved.
+    </div>
+
+  </div>
+
+  <!-- JAVASCRIPT FOR THE MOBILE SIDE MENU -->
+  <script>
+    function openMenu() {
+      document.getElementById("sideDrawer").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function closeMenu() {
+      document.getElementById("sideDrawer").classList.remove("open");
+      document.getElementById("overlay").classList.remove("open");
+    }
+
+    /* JAVASCRIPT FOR SHRINKING NAVBAR ON SCROLL */
+    window.addEventListener('scroll', function() {
+      var navbar = document.getElementById("navbar");
+      if (window.scrollY > 50) { /* If scrolled down 50px */
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+  </script>
+
+</body>
+</html>

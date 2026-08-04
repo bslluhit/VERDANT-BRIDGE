@@ -11,10 +11,17 @@
     
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-      background: #fafaf7;
-      color: #1e2b2c;
+      /* DARKENED BACKGROUND IMAGE */
+      background: linear-gradient(rgba(30, 35, 30, 0.65), rgba(30, 35, 30, 0.65)), 
+                  url('farm-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed; 
+      background-repeat: no-repeat;
+      color: #ffffff;
       line-height: 1.6;
-      padding-top: 90px; 
+      padding-top: 110px;
+      min-height: 100vh;
     }
 
     .container {
@@ -23,22 +30,32 @@
       padding: 0 2rem;
     }
 
-    /* ----- NAVIGATION (STICKY / FIXED) ----- */
+    /* ----- NAVIGATION (SHRINKING ON SCROLL) ----- */
     .navbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1rem 2rem;
+      padding: 1rem 2rem; /* Base padding - Tall */
       flex-wrap: wrap;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      border-bottom: 1px solid transparent;
       
+      /* MAKING IT STICKY & TRANSPARENT */
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      background-color: #ffffff;
+      background-color: transparent; 
       z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      box-shadow: none;
+      transition: all 0.3s ease;
+    }
+
+    /* SCROLLED STATE - BECOMES WHITE AND SHRINKS DRASTICALLY */
+    .navbar.scrolled {
+      background-color: #ffffff; /* Solid White */
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08); /* Adds shadow */
+      padding: 0.3rem 2rem; /* Drastically reduces padding */
+      border-bottom: 1px solid #e2eee9;
     }
 
     .logo-container {
@@ -48,13 +65,20 @@
     }
 
     .logo-img {
-      height: 55px;
+      height: 90px; 
       width: auto;
       display: block;
+      transition: height 0.3s ease;
+    }
+    
+    /* When scrolled, make logo much smaller to shrink the bar height */
+    .navbar.scrolled .logo-img {
+      height: 40px;
     }
 
     .logo-text { display: none; }
 
+    /* ----- DESKTOP NAV LINKS ----- */
     .nav-links {
       display: flex;
       gap: 1.5rem; 
@@ -64,28 +88,172 @@
 
     .nav-links a {
       text-decoration: none;
-      color: #2d4241;
+      color: #ffffff; 
       font-weight: 500;
       font-size: 0.95rem;
-      transition: color 0.15s;
+      transition: color 0.3s ease, font-size 0.3s ease;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
-    .nav-links a:hover { color: #1f6d5c; }
+    .nav-links a:hover { color: #2d6a4f; }
+    
+    /* Change link color to green/black when scrolled and shrink slightly */
+    .navbar.scrolled .nav-links a {
+      color: #1e462b;
+      text-shadow: none;
+      font-size: 0.85rem; /* Smaller text on scroll */
+    }
 
+    /* --- UPDATED GET STARTED BUTTON --- */
     .btn-outline {
-      border: 1.5px solid #1f6d5c;
+      border: 1.5px solid #ffffff;
       background: transparent;
-      padding: 0.45rem 1.2rem;
+      padding: 0.5rem 1.2rem;
       border-radius: 40px;
       font-weight: 600;
       font-size: 0.9rem;
-      color: #1f6d5c;
-      transition: 0.15s;
-      cursor: default;
+      color: #ffffff;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
     }
     .btn-outline i { margin-right: 0.4rem; }
-    .btn-outline:hover { background: #1f6d5c; color: white; }
+    
+    /* Update button colors and shrink on scroll */
+    .navbar.scrolled .btn-outline {
+      border-color: #1e462b;
+      color: #1e462b;
+      text-shadow: none;
+      padding: 0.25rem 1rem; /* Shrink button padding */
+      font-size: 0.8rem;    /* Shrink button font */
+    }
+    .btn-outline:hover { background: #ffffff; color: #2d6a4f; }
+    .navbar.scrolled .btn-outline:hover { background: #2d6a4f; color: white; }
 
-    /* ----- STORY PAGE CONTENT ----- */
+    /* ----- MOBILE MENU TOGGLER (HAMBURGER) ----- */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 5px;
+      margin-left: auto;
+      z-index: 10001; 
+    }
+    
+    .menu-toggle span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background-color: #ffffff; 
+      margin: 4px 0;
+      transition: 0.4s;
+      border-radius: 2px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    
+    /* Hamburger turns dark on scroll */
+    .navbar.scrolled .menu-toggle span {
+      background-color: #1e462b;
+      box-shadow: none;
+    }
+
+    /* ----- ELEGANT SIDE DRAWER (SLIDE-IN MENU) ----- */
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%; 
+      width: 320px;
+      max-width: 85%;
+      height: 100vh;
+      background-color: rgba(250, 250, 247, 0.98); 
+      z-index: 10000;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.08);
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 30px 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+      overflow-y: auto; 
+    }
+
+    .side-drawer.open {
+      right: 0; 
+    }
+
+    .close-btn {
+      align-self: flex-end;
+      font-size: 1.6rem;
+      color: #8ca39b;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: 0.3s ease;
+      background: #eaf6f2;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    .close-btn:hover {
+      color: #1f6d5c;
+      background: #d1e8df;
+      transform: rotate(90deg);
+    }
+
+    .side-drawer a {
+      text-decoration: none;
+      color: #1e462b;
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 14px 15px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    
+    .side-drawer a:hover {
+      background-color: #eaf6f2;
+      color: #2d6a4f;
+      padding-left: 20px;
+    }
+
+    .side-drawer .btn-outline {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+      border-radius: 50px;
+      text-align: center;
+      padding: 12px;
+      font-size: 1rem;
+      width: auto;
+      border: 1.5px solid #2d6a4f;
+      color: #2d6a4f;
+    }
+    .side-drawer .btn-outline:hover { background: #2d6a4f; color: white; }
+
+    /* Dark Overlay behind the menu */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-color: rgba(15, 43, 30, 0.6);
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(2px);
+    }
+    
+    .overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ----- STORY PAGE CONTENT (TRANSPARENT TEXT) ----- */
     .story-content {
       padding: 2rem 0 2rem 0;
     }
@@ -93,36 +261,41 @@
     .story-content h1 {
       font-size: 2.8rem;
       font-weight: 600;
-      color: #0f2b1e;
+      color: #ffffff; 
       margin-bottom: 1.5rem;
       letter-spacing: -0.02em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
     
     .story-content p {
-      color: #2f4d49;
+      color: #ffffff; 
       font-size: 1.1rem;
       margin-bottom: 1.5rem;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
     
     .story-content h2 {
-      color: #0f2b1e;
+      color: #ffffff; 
       font-size: 1.8rem;
       margin-top: 2.5rem;
       margin-bottom: 1rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
-    /* ----- ECOSYSTEM STRUCTURE (NEW CHART) ----- */
+    /* ----- ECOSYSTEM STRUCTURE ----- */
     .ecosystem-wrapper {
-      background-color: #f7f6f1; /* Cream background */
+      background-color: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(2px);
       padding: 60px 20px;
       margin: 3rem 0;
       border-radius: 30px;
       text-align: center;
       font-family: system-ui, -apple-system, sans-serif;
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .ecosystem-wrapper .eco-label {
-      color: #b08d55;
+      color: #f0f0f0;
       font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 2px;
@@ -132,12 +305,13 @@
     }
 
     .ecosystem-wrapper h2 {
-      color: #1e462b;
+      color: #ffffff; 
       font-size: 3.2rem;
       font-weight: 600;
       margin-bottom: 40px;
       font-family: 'Georgia', serif;
       letter-spacing: -0.02em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
     /* Tree Structure CSS */
@@ -168,9 +342,9 @@
     }
 
     .eco-box-light {
-      background-color: #ffffff;
-      color: #1e2b2c;
-      border: 1px solid #d1d5db;
+      background-color: rgba(255, 255, 255, 0.85);
+      color: #1e462b;
+      border: 1px solid rgba(255, 255, 255, 0.4);
       box-shadow: 0 2px 10px rgba(0,0,0,0.02);
     }
 
@@ -196,7 +370,7 @@
     .eco-line-vertical {
       width: 2px;
       height: 30px;
-      background-color: #d1d5db;
+      background-color: rgba(255, 255, 255, 0.4);
       margin: 0 auto;
     }
 
@@ -215,7 +389,7 @@
       left: 10%;
       width: 80%;
       height: 2px;
-      background-color: #d1d5db;
+      background-color: rgba(255, 255, 255, 0.4);
     }
 
     .eco-branch {
@@ -234,55 +408,61 @@
       left: 50%;
       width: 2px;
       height: 20px;
-      background-color: #d1d5db;
+      background-color: rgba(255, 255, 255, 0.4);
     }
 
     .eco-branch .eco-line-vertical {
       height: 20px;
     }
 
-    /* ----- JOURNEY SECTION ----- */
+    /* ----- JOURNEY SECTION (GLASSY GRID) ----- */
     .journey-section {
-      background-color: #f0f8f5;
-      padding: 4rem 2rem;
-      border-radius: 30px;
+      padding: 0 0 4rem 0;
       margin: 3rem 0;
     }
 
     .journey-section h2 {
       font-size: 2.8rem;
       font-weight: 600;
-      color: #1e462b;
+      color: #ffffff; 
       margin-bottom: 3rem;
       text-align: center;
       letter-spacing: -0.02em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
-    .journey-item {
-      margin-bottom: 2.5rem;
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
     }
 
-    .journey-item h3 {
+    .journey-card {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+      transition: 0.3s;
+      text-align: left;
+    }
+    
+    .journey-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    .journey-card h3 {
       font-size: 1.5rem;
       font-weight: 600;
       color: #0f2b1e;
       margin-bottom: 0.8rem;
     }
 
-    .journey-item p {
+    .journey-card p {
       color: #2f4d49;
       font-size: 1.05rem;
       line-height: 1.7;
-      margin-bottom: 0;
-    }
-
-    .journey-divider {
-      display: block;
-      color: #a7c9bb;
-      font-weight: 300;
-      letter-spacing: 2px;
-      margin: 2rem 0;
-      text-align: center;
+      margin: 0;
     }
 
     /* ----- FOOTER ----- */
@@ -291,24 +471,41 @@
       justify-content: flex-end;
       padding: 1.8rem 0 3rem 0;
       margin-top: 1rem;
-      color: #4d6b64;
+      color: #ffffff; 
       font-weight: 400;
       font-size: 0.9rem;
       letter-spacing: 0.3px;
       align-items: center;
       gap: 0.5rem;
-      border-top: 1px solid #e2eee9;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
 
     /* ----- RESPONSIVENESS ----- */
+    @media (max-width: 1050px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .journey-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
     @media (max-width: 768px) {
-      .logo-img { height: 45px; }
-      .nav-links { gap: 0.8rem; }
+      .logo-img { height: 65px; }
+      .navbar.scrolled .logo-img { height: 35px; } /* Even smaller on mobile scroll */
       .story-content h1 { font-size: 2.2rem; }
       .ecosystem-wrapper h2 { font-size: 2.5rem; }
       .journey-section h2 { font-size: 2.2rem; }
       body { padding-top: 80px; }
-      .journey-section { padding: 2.5rem 1.5rem; }
       .eco-branch-container { flex-wrap: wrap; justify-content: space-around; gap: 15px; }
       .eco-branch-container::before { display: none; }
       .eco-branch::before { display: none; }
@@ -320,19 +517,28 @@
       .nav-links { justify-content: space-between; }
       .footer-note { justify-content: center; }
       body { padding-top: 130px; }
+      .side-drawer { width: 280px; }
+      .logo-img { height: 55px; }
+      .navbar.scrolled .logo-img { height: 30px; }
+    }
+
+    /* CHANGED FROM DEFAULT TO POINTER FOR ALL CLICKABLE LINKS */
+    a, .btn-outline, .nav-links a, .side-drawer a, .close-btn {
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
   <div class="container">
 
-    <!-- Navigation Bar (STICKY TOP) -->
-    <header class="navbar">
+    <!-- Navigation Bar (SHRINKS ON SCROLL) -->
+    <header class="navbar" id="navbar">
       <a href="index.html" class="logo-container">
         <img src="logo.png" alt="Verdant Bridge Africa Limited" class="logo-img">
         <span class="logo-text">Verdant Bridge</span>
       </a>
 
+      <!-- DESKTOP MENU (Hidden on Mobile) -->
       <div class="nav-links">
         <a href="index.html#home">Home</a>
         <a href="index.html#about">About</a>
@@ -342,9 +548,40 @@
         <a href="index.html#training">Training & Onboarding</a>
         <a href="index.html#insights">Insights & Innovation</a>
         <a href="index.html#contact">Contact</a>
-        <a href="index.html#contact" class="btn-outline"><i class="fas fa-arrow-right"></i> Get Started</a>
+
+        <!-- UPDATED: Unlinked from contact, now linked to login.html -->
+        <a href="login.html" class="btn-outline"><i class="fas fa-arrow-right"></i> Get Started</a>
+      </div>
+
+      <!-- MOBILE MENU TOGGLER (HAMBURGER ICON) -->
+      <div class="menu-toggle" onclick="openMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
     </header>
+
+    <!-- OVERLAY (Dark background behind the side menu) -->
+    <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+    <!-- ELEGANT SIDE DRAWER (Slide-in menu) -->
+    <div class="side-drawer" id="sideDrawer">
+      <div class="close-btn" onclick="closeMenu()">
+        <i class="fas fa-times"></i>
+      </div>
+      
+      <a href="index.html#home" onclick="closeMenu()">Home</a>
+      <a href="index.html#about" onclick="closeMenu()">About</a>
+      <a href="index.html#services" onclick="closeMenu()">Services</a>
+      <a href="index.html#impact" onclick="closeMenu()">Impact</a>
+      <a href="index.html#partners" onclick="closeMenu()">Partners</a>
+      <a href="index.html#training" onclick="closeMenu()">Training & Onboarding</a>
+      <a href="index.html#insights" onclick="closeMenu()">Insights & Innovation</a>
+      <a href="index.html#contact" onclick="closeMenu()">Contact</a>
+
+      <!-- UPDATED: Unlinked from contact, now linked to login.html -->
+      <a href="login.html" class="btn-outline" onclick="closeMenu()"><i class="fas fa-arrow-right"></i> Get Started</a>
+    </div>
 
     <!-- The Full Story Text -->
     <div class="story-content">
@@ -365,10 +602,10 @@
       <p>As we grow, our ambition is to become Africa’s trusted gateway for agricultural market development—a company recognized for connecting innovation with opportunity, strengthening partnerships, and helping build a more productive, resilient, and sustainable agricultural future for the continent.</p>
     </div>
 
-    <!-- NEW: ECOSYSTEM STRUCTURE -->
+    <!-- ECOSYSTEM STRUCTURE -->
     <div class="ecosystem-wrapper">
       <span class="eco-label">ECOSYSTEM STRUCTURE</span>
-      <h2>Verdant Bridge Africa</h2>
+      <h2>Verdant Bridge Limited</h2>
 
       <div class="eco-tree">
         
@@ -380,10 +617,10 @@
         </div>
         <div class="eco-line-vertical"></div>
 
-        <!-- Tier 2: Verdant Bridge Africa -->
+        <!-- Tier 2: Verdant Bridge -->
         <div class="eco-node">
           <div class="eco-box eco-box-dark">
-            <span style="font-size: 1.3rem;">🌐</span> Verdant Bridge Africa
+            <span style="font-size: 1.3rem;">🌐</span> Verdant Bridge
           </div>
         </div>
         <div class="eco-line-vertical"></div>
@@ -439,51 +676,51 @@
 
       </div>
       
-      <p style="color: #8a9b95; margin-top: 40px; font-size: 0.9rem;">Verdant Bridge Africa — Stakeholder Network</p>
+      <p style="color: rgba(255, 255, 255, 0.7); margin-top: 40px; font-size: 0.9rem;">Verdant Bridge Africa — Stakeholder Network</p>
     </div>
 
-    <!-- OUR JOURNEY SECTION -->
+    <!-- OUR JOURNEY SECTION (NEW GRID LAYOUT) -->
     <div class="journey-section">
       <h2>Our Journey</h2>
 
-      <div class="journey-item">
-        <h3>The Vision</h3>
-        <p>Every meaningful journey begins with a vision. Verdant Bridge Africa was founded on the belief that global agricultural innovation should be more accessible to African markets, creating opportunities for businesses, farmers, and communities alike.</p>
-      </div>
+      <div class="journey-grid">
+        
+        <!-- 1. Left -->
+        <div class="journey-card">
+          <h3>The Vision</h3>
+          <p>Every meaningful journey begins with a vision. Verdant Bridge Africa was founded on the belief that global agricultural innovation should be more accessible to African markets, creating opportunities for businesses, farmers, and communities alike.</p>
+        </div>
 
-      <span class="journey-divider">⸻</span>
+        <!-- 2. Right -->
+        <div class="journey-card">
+          <h3>The Foundation</h3>
+          <p>We established Verdant Bridge Africa to bridge the gap between international agricultural manufacturers and East Africa’s agricultural ecosystem through strategic partnerships, market development, and local expertise.</p>
+        </div>
 
-      <div class="journey-item">
-        <h3>The Foundation</h3>
-        <p>We established Verdant Bridge Africa to bridge the gap between international agricultural manufacturers and East Africa’s agricultural ecosystem through strategic partnerships, market development, and local expertise.</p>
-      </div>
+        <!-- 3. Left -->
+        <div class="journey-card">
+          <h3>Building Connections</h3>
+          <p>We are developing a trusted network of manufacturers, distributors, retailers, cooperatives, government institutions, research organizations, and development partners to strengthen the agricultural value chain.</p>
+        </div>
 
-      <span class="journey-divider">⸻</span>
+        <!-- 4. Right -->
+        <div class="journey-card">
+          <h3>Driving Growth</h3>
+          <p>Through market entry support, distribution development, business representation, training, and market intelligence, we help our partners establish strong foundations for long-term growth across East Africa.</p>
+        </div>
 
-      <div class="journey-item">
-        <h3>Building Connections</h3>
-        <p>We are developing a trusted network of manufacturers, distributors, retailers, cooperatives, government institutions, research organizations, and development partners to strengthen the agricultural value chain.</p>
-      </div>
+        <!-- 5. Left -->
+        <div class="journey-card">
+          <h3>Creating Impact</h3>
+          <p>Our commitment extends beyond business. We strive to improve market access, encourage responsible product stewardship, promote knowledge sharing, and contribute to sustainable agricultural development.</p>
+        </div>
 
-      <span class="journey-divider">⸻</span>
+        <!-- 6. Right -->
+        <div class="journey-card">
+          <h3>Looking Ahead</h3>
+          <p>Our vision is to become Africa’s trusted agricultural market development partner—connecting global innovation with local opportunity and building stronger agricultural markets across the continent.</p>
+        </div>
 
-      <div class="journey-item">
-        <h3>Driving Growth</h3>
-        <p>Through market entry support, distribution development, business representation, training, and market intelligence, we help our partners establish strong foundations for long-term growth across East Africa.</p>
-      </div>
-
-      <span class="journey-divider">⸻</span>
-
-      <div class="journey-item">
-        <h3>Creating Impact</h3>
-        <p>Our commitment extends beyond business. We strive to improve market access, encourage responsible product stewardship, promote knowledge sharing, and contribute to sustainable agricultural development.</p>
-      </div>
-
-      <span class="journey-divider">⸻</span>
-
-      <div class="journey-item">
-        <h3>Looking Ahead</h3>
-        <p>Our vision is to become Africa’s trusted agricultural market development partner—connecting global innovation with local opportunity and building stronger agricultural markets across the continent.</p>
       </div>
     </div>
 
@@ -493,5 +730,29 @@
     </div>
 
   </div>
+
+  <!-- JAVASCRIPT FOR THE MOBILE SIDE MENU -->
+  <script>
+    function openMenu() {
+      document.getElementById("sideDrawer").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function closeMenu() {
+      document.getElementById("sideDrawer").classList.remove("open");
+      document.getElementById("overlay").classList.remove("open");
+    }
+
+    /* JAVASCRIPT FOR SHRINKING NAVBAR ON SCROLL */
+    window.addEventListener('scroll', function() {
+      var navbar = document.getElementById("navbar");
+      if (window.scrollY > 50) { /* If scrolled down 50px */
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+  </script>
+
 </body>
 </html>
