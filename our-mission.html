@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Mission · Verdant Bridge Africa</title>
+  <title>Our Mission · Verdant Bridge</title>
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <style>
@@ -35,8 +35,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1rem 2rem; /* Base padding - Tall */
-      flex-wrap: wrap;
+      padding: 1rem 2rem;
+      flex-wrap: nowrap; /* PREVENT WRAPPING */
       border-bottom: 1px solid transparent; 
       
       /* MAKING IT STICKY & TRANSPARENT */
@@ -48,6 +48,7 @@
       z-index: 1000;
       box-shadow: none;
       transition: all 0.3s ease;
+      min-height: 120px; /* MATCH LOGO HEIGHT */
     }
 
     /* SCROLLED STATE - BECOMES WHITE AND SHRINKS DRASTICALLY */
@@ -56,24 +57,29 @@
       box-shadow: 0 4px 15px rgba(0,0,0,0.08); /* Adds shadow */
       padding: 0.3rem 2rem; /* Drastically reduces padding */
       border-bottom: 1px solid #e2eee9;
+      min-height: 60px;
     }
 
     .logo-container {
       display: flex;
       align-items: center;
       text-decoration: none;
+      flex-shrink: 0; /* PREVENT LOGO FROM SHRINKING */
     }
 
     .logo-img {
       height: 100px; 
       width: auto;
       display: block;
-      transition: height 0.3s ease;
+      transition: height 0.3s ease, filter 0.3s ease;
+      /* ENHANCED BRIGHTNESS AND GLOW FOR LOGO */
+      filter: brightness(1.3) drop-shadow(0 0 15px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 30px rgba(255, 255, 255, 0.3)) drop-shadow(0 2px 4px rgba(0,0,0,0.4));
     }
     
     /* When scrolled, make logo much smaller to shrink the bar height */
     .navbar.scrolled .logo-img {
       height: 40px;
+      filter: brightness(1) drop-shadow(0 2px 4px rgba(0,0,0,0.1));
     }
 
     .logo-text { display: none; }
@@ -84,6 +90,7 @@
       gap: 1.5rem; 
       align-items: center;
       flex-wrap: wrap;
+      margin-left: auto;
     }
 
     .nav-links a {
@@ -103,7 +110,7 @@
       font-size: 0.85rem; /* Smaller text on scroll */
     }
 
-    /* --- UPDATED GET STARTED BUTTON --- */
+    /* ----- GET STARTED BUTTON ----- */
     .btn-outline {
       border: 1.5px solid #ffffff;
       background: transparent;
@@ -115,6 +122,7 @@
       transition: all 0.3s ease;
       cursor: pointer;
       text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      white-space: nowrap; /* PREVENT BUTTON TEXT FROM WRAPPING */
     }
     .btn-outline i { margin-right: 0.4rem; }
     
@@ -129,14 +137,25 @@
     .btn-outline:hover { background: #ffffff; color: #2d6a4f; }
     .navbar.scrolled .btn-outline:hover { background: #2d6a4f; color: white; }
 
-    /* ----- MOBILE MENU TOGGLER (HAMBURGER) ----- */
+    /* ----- MOBILE RIGHT GROUP - FIXED ALIGNMENT ----- */
+    .nav-mobile-group {
+      display: none; /* Hidden by default, shown on mobile */
+      align-items: center;
+      margin-left: auto;
+      gap: 12px;
+      flex-shrink: 0;
+      height: 100%;
+    }
+
+    /* MOBILE MENU TOGGLER (HAMBURGER) - ON THE RIGHT */
     .menu-toggle {
       display: none;
       flex-direction: column;
       cursor: pointer;
       padding: 5px;
-      margin-left: auto;
-      z-index: 10001; 
+      z-index: 10001;
+      order: 2; /* Ensures hamburger is on the right */
+      justify-content: center; /* CENTER THE BARS VERTICALLY */
     }
     
     .menu-toggle span {
@@ -154,6 +173,14 @@
     .navbar.scrolled .menu-toggle span {
       background-color: #1e462b;
       box-shadow: none;
+    }
+
+    /* GET STARTED BUTTON - ON THE LEFT OF HAMBURGER */
+    .nav-mobile-group .btn-outline {
+      order: 1; /* Appears before hamburger */
+      margin-right: 0;
+      display: flex;
+      align-items: center;
     }
 
     /* ----- ELEGANT SIDE DRAWER (SLIDE-IN MENU) ----- */
@@ -348,25 +375,101 @@
       .menu-toggle {
         display: flex;
       }
+      .nav-mobile-group {
+        display: flex;
+      }
     }
 
     @media (max-width: 768px) {
       .logo-img { height: 75px; } 
-      .navbar.scrolled .logo-img { height: 35px; } /* Even smaller on mobile scroll */
+      .navbar.scrolled .logo-img { height: 35px; }
       .mission-content h1 { font-size: 2.2rem; }
       body { padding-top: 90px; }
       .mission-highlight-box { padding: 30px 20px; }
       .mission-content .flow-quote { font-size: 1rem; padding: 1.2rem; }
+
+      /* FIX: Ensure navbar items stay vertically aligned on mobile */
+      .navbar {
+        min-height: 90px;
+        padding: 0.5rem 1rem;
+        flex-wrap: nowrap;
+        align-items: center;
+      }
+      
+      .navbar.scrolled {
+        min-height: 60px;
+        padding: 0.3rem 1rem;
+      }
+
+      .nav-mobile-group {
+        height: auto;
+        gap: 8px;
+      }
+
+      .nav-mobile-group .btn-outline {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+
+      .menu-toggle span {
+        width: 22px;
+        height: 2.5px;
+        margin: 3px 0;
+      }
     }
 
     @media (max-width: 640px) {
-      .navbar { flex-direction: column; align-items: stretch; gap: 0.8rem; padding: 1rem; }
-      .nav-links { justify-content: space-between; }
+      .navbar { 
+        padding: 0.5rem 0.8rem; 
+        min-height: 80px;
+        flex-direction: row; /* Keep horizontal on mobile */
+        align-items: center;
+      }
+      .navbar.scrolled {
+        min-height: 55px;
+        padding: 0.2rem 0.8rem;
+      }
       .footer-note { justify-content: center; }
-      body { padding-top: 140px; }
+      body { padding-top: 100px; }
       .side-drawer { width: 280px; }
-      .logo-img { height: 65px; }
+      .logo-img { height: 60px; }
       .navbar.scrolled .logo-img { height: 30px; }
+
+      .nav-mobile-group {
+        gap: 6px;
+      }
+
+      .nav-mobile-group .btn-outline {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.65rem;
+        border-width: 1.2px;
+      }
+
+      .menu-toggle span {
+        width: 20px;
+        height: 2px;
+        margin: 2.5px 0;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .mission-content h1 { font-size: 2rem; }
+      
+      .navbar { min-height: 70px; }
+      .logo-img { height: 50px; }
+      .navbar.scrolled .logo-img { height: 28px; }
+      
+      .nav-mobile-group .btn-outline {
+        font-size: 0.6rem;
+        padding: 0.25rem 0.5rem;
+      }
+      
+      .menu-toggle span {
+        width: 18px;
+        height: 2px;
+        margin: 2px 0;
+      }
     }
 
     a, .btn-outline, .nav-links a, .side-drawer a, .close-btn {
@@ -380,7 +483,7 @@
     <!-- Navigation Bar (SHRINKS ON SCROLL) -->
     <header class="navbar" id="navbar">
       <a href="index.html" class="logo-container">
-        <img src="logo.png" alt="Verdant Bridge Africa Limited" class="logo-img">
+        <img src="logo.png" alt="Verdant Bridge" class="logo-img">
         <span class="logo-text">Verdant Bridge</span>
       </a>
 
@@ -395,15 +498,21 @@
         <a href="index.html#insights">Insights & Innovation</a>
         <a href="index.html#contact">Contact</a>
         
-        <!-- UPDATED: Unlinked from contact, now linked to login.html -->
+        <!-- UPDATED: Linked to login.html -->
         <a href="login.html" class="btn-outline"><i class="fas fa-arrow-right"></i> Get Started</a>
       </div>
 
-      <!-- MOBILE MENU TOGGLER (HAMBURGER ICON) -->
-      <div class="menu-toggle" onclick="openMenu()">
-        <span></span>
-        <span></span>
-        <span></span>
+      <!-- MOBILE RIGHT SIDE GROUPING: Get Started (LEFT) + Hamburger (RIGHT) -->
+      <div class="nav-mobile-group">
+        <!-- GET STARTED BUTTON - On the LEFT of hamburger -->
+        <a href="login.html" class="btn-outline"><i class="fas fa-arrow-right"></i> Get Started</a>
+
+        <!-- MOBILE MENU TOGGLER (HAMBURGER ICON) - On the RIGHT -->
+        <div class="menu-toggle" onclick="openMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
       </div>
     </header>
 
@@ -425,7 +534,7 @@
       <a href="index.html#insights" onclick="closeMenu()">Insights & Innovation</a>
       <a href="index.html#contact" onclick="closeMenu()">Contact</a>
 
-      <!-- UPDATED: Unlinked from contact, now linked to login.html -->
+      <!-- UPDATED: Linked to login.html -->
       <a href="login.html" class="btn-outline" onclick="closeMenu()"><i class="fas fa-arrow-right"></i> Get Started</a>
     </div>
 
@@ -447,9 +556,9 @@
 
       <p>We bring this mission to life by <strong>bridging the gap between global innovation and local opportunity</strong>. Through trusted partnerships with manufacturers, distributors, retailers, farmers, institutions, and development organizations, we strengthen agricultural markets, expand access to quality solutions, and cultivate resilient systems that empower businesses to grow and communities to thrive.</p>
 
-      <p><strong>Beyond building markets, we are building confidence.</strong> We seek to inspire a new generation of entrepreneurs, professionals, researchers, and leaders to see agriculture not as a last resort, but as one of the world’s greatest frontiers for enterprise, innovation, environmental stewardship, and economic transformation. We believe that when people are equipped with knowledge, connected through meaningful partnerships, and empowered with opportunity, they become catalysts for lasting change.</p>
+      <p><strong>Beyond building markets, we are building confidence.</strong> We seek to inspire a new generation of entrepreneurs, professionals, researchers, and leaders to see agriculture not as a last resort, but as one of the world's greatest frontiers for enterprise, innovation, environmental stewardship, and economic transformation. We believe that when people are equipped with knowledge, connected through meaningful partnerships, and empowered with opportunity, they become catalysts for lasting change.</p>
 
-      <p>Every relationship we nurture, every market we develop, and every initiative we pursue is guided by <strong>integrity, collaboration, sustainability, and a commitment to creating long-term value</strong>. We measure our success not only by stronger value chains or expanding markets, but by the lives transformed, the opportunities created, and the confidence restored in one of humanity’s oldest and most essential callings.</p>
+      <p>Every relationship we nurture, every market we develop, and every initiative we pursue is guided by <strong>integrity, collaboration, sustainability, and a commitment to creating long-term value</strong>. We measure our success not only by stronger value chains or expanding markets, but by the lives transformed, the opportunities created, and the confidence restored in one of humanity's oldest and most essential callings.</p>
 
       <!-- Visual Highlighted Quote -->
       <div class="flow-quote">
@@ -463,12 +572,12 @@
 
     <!-- Footer -->
     <div class="footer-note">
-      <i class="fas fa-seedling" style="color: #2d6a4f;"></i> &copy; 2026 Verdant Bridge Africa Limited. All rights reserved.
+      <i class="fas fa-seedling" style="color: #2d6a4f;"></i> &copy; 2026 Verdant Bridge Limited. All rights reserved.
     </div>
 
   </div>
 
-  <!-- JAVASCRIPT FOR THE MOBILE SIDE MENU -->
+  <!-- JAVASCRIPT FOR THE MOBILE SIDE MENU & SCROLL -->
   <script>
     function openMenu() {
       document.getElementById("sideDrawer").classList.add("open");

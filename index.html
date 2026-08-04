@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verdant Bridge Africa · Connecting Innovation</title>
+  <title>Verdant Bridge · Connecting Innovation</title>
   <!-- Font Awesome Icons (free) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <style>
@@ -20,8 +20,8 @@
 
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-      /* FULL BACKGROUND IMAGE - DARKENED OVERLAY FOR READABILITY */
-      background: linear-gradient(rgba(30, 35, 30, 0.65), rgba(30, 35, 30, 0.65)), 
+      /* SIGNIFICANTLY DARKENED BACKGROUND */
+      background: linear-gradient(rgba(30, 35, 30, 0.82), rgba(30, 35, 30, 0.82)), 
                   url('farm-bg.jpg');
       background-size: cover;
       background-position: center;
@@ -44,8 +44,8 @@
       display: flex;
       justify-content: space-between; 
       align-items: center;
-      padding: 1rem 2rem; /* Base padding - Tall */
-      flex-wrap: wrap;
+      padding: 1rem 2rem; 
+      flex-wrap: nowrap; /* PREVENT WRAPPING */
       border-bottom: none; 
       
       position: fixed;
@@ -55,27 +55,39 @@
       background-color: transparent; 
       z-index: 9999; 
       box-shadow: none;
-      transition: all 0.3s ease; /* Smooth shrink animation */
+      transition: all 0.3s ease;
+      min-height: 120px; /* MATCH LOGO HEIGHT */
     }
 
-    /* SCROLLED STATE - BECOMES WHITE AND SHRINKS DRASTICALLY */
+    /* SCROLLED STATE - WHITE AND SHRINKS */
     .navbar.scrolled {
-      background-color: #ffffff; /* Solid White */
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08); /* Adds shadow */
-      padding: 0.3rem 2rem; /* Drastically reduces padding to make bar slimmer */
+      background-color: #ffffff; 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
+      padding: 0.3rem 2rem; 
+      border-bottom: 1px solid #e2eee9;
+      min-height: 60px;
     }
 
-    /* LOGO SHRINK LOGIC */
+    /* LOGO SETTINGS - MADE BRIGHTER */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0; /* PREVENT LOGO FROM SHRINKING */
+    }
+
     .logo-img {
       height: 100px; 
       width: auto;
       display: block;
-      transition: height 0.3s ease;
+      transition: height 0.3s ease, filter 0.3s ease;
+      /* ENHANCED BRIGHTNESS AND GLOW FOR LOGO */
+      filter: brightness(1.3) drop-shadow(0 0 15px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 30px rgba(255, 255, 255, 0.3)) drop-shadow(0 2px 4px rgba(0,0,0,0.4));
     }
     
-    /* When scrolled, make logo much smaller to shrink the bar height */
+    /* Removes the white glow when scrolled to solid white bar */
     .navbar.scrolled .logo-img {
       height: 40px;
+      filter: brightness(1) drop-shadow(0 2px 4px rgba(0,0,0,0.1));
     }
 
     .logo-text { display: none; }
@@ -89,7 +101,6 @@
       margin-left: auto; 
     }
 
-    /* NAV LINK COLOR TO WHITE ON TRANSPARENT, DARK ON SCROLLED */
     .nav-links a {
       text-decoration: none;
       color: #ffffff; 
@@ -101,11 +112,10 @@
     }
     .nav-links a:hover { color: #2d6a4f; }
     
-    /* Change link color to green/black when scrolled and shrink slightly */
     .navbar.scrolled .nav-links a {
       color: #1e462b;
       text-shadow: none;
-      font-size: 0.85rem; /* Smaller text on scroll */
+      font-size: 0.85rem;
     }
 
     /* BUTTONS */
@@ -122,13 +132,12 @@
       text-shadow: 0 1px 3px rgba(0,0,0,0.2);
     }
     
-    /* Update button colors and shrink on scroll */
     .navbar.scrolled .btn-login-outline {
       border-color: #1e462b;
       color: #1e462b;
       text-shadow: none;
-      padding: 0.25rem 1rem; /* Shrink button padding */
-      font-size: 0.8rem;    /* Shrink button font */
+      padding: 0.25rem 1rem;
+      font-size: 0.8rem;
     }
     .btn-login-outline:hover { border-color: #2d6a4f; color: #2d6a4f; background: rgba(255, 255, 255, 0.8); }
     .navbar.scrolled .btn-login-outline:hover { background: rgba(45, 106, 79, 0.05); }
@@ -144,28 +153,39 @@
       transition: all 0.3s ease;
       cursor: pointer; 
       text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      white-space: nowrap; /* PREVENT BUTTON TEXT FROM WRAPPING */
     }
     .btn-outline i { margin-right: 0.4rem; }
 
-    /* Update button colors and shrink on scroll */
     .navbar.scrolled .btn-outline {
       border-color: #1e462b;
       color: #1e462b;
       text-shadow: none;
-      padding: 0.25rem 1rem; /* Shrink button padding */
-      font-size: 0.8rem;    /* Shrink button font */
+      padding: 0.25rem 1rem;
+      font-size: 0.8rem;
     }
     .btn-outline:hover { background: #ffffff; color: #2d6a4f; }
     .navbar.scrolled .btn-outline:hover { background: #2d6a4f; color: white; }
 
-    /* ----- MOBILE MENU TOGGLER (HAMBURGER) ----- */
+    /* ----- MOBILE RIGHT GROUP - FIXED ALIGNMENT ----- */
+    .nav-mobile-group {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+      gap: 12px;
+      flex-shrink: 0; /* PREVENT SHRINKING */
+      height: 100%; /* MATCH PARENT HEIGHT */
+    }
+
+    /* MOBILE MENU TOGGLER (HAMBURGER) - ON THE RIGHT */
     .menu-toggle {
       display: none;
       flex-direction: column;
       cursor: pointer;
       padding: 5px;
-      margin-left: auto;
-      z-index: 10001; 
+      z-index: 10001;
+      order: 2; /* Ensures hamburger is on the right */
+      justify-content: center; /* CENTER THE BARS VERTICALLY */
     }
     
     .menu-toggle span {
@@ -179,10 +199,17 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.2);
     }
     
-    /* Hamburger turns dark on scroll */
     .navbar.scrolled .menu-toggle span {
       background-color: #1e462b;
       box-shadow: none;
+    }
+
+    /* GET STARTED BUTTON - ON THE LEFT OF HAMBURGER */
+    .nav-mobile-group .btn-outline {
+      order: 1; /* Appears before hamburger */
+      margin-right: 0;
+      display: flex;
+      align-items: center;
     }
 
     /* ----- ELEGANT SIDE DRAWER (SLIDE-IN MENU) ----- */
@@ -248,8 +275,7 @@
       padding-left: 20px;
     }
 
-    .side-drawer .btn-login-outline,
-    .side-drawer .btn-outline {
+    .side-drawer .btn-login-outline {
       display: flex;
       justify-content: center;
       margin-top: 15px;
@@ -257,7 +283,11 @@
       text-align: center;
       padding: 12px;
       font-size: 1rem;
+      width: auto;
+      border: 1.5px solid #2d6a4f;
+      color: #2d6a4f;
     }
+    .side-drawer .btn-login-outline:hover { background: #2d6a4f; color: white; }
 
     /* Dark Overlay behind the menu */
     .overlay {
@@ -1223,12 +1253,21 @@
 
     @media (max-width: 1050px) {
       /* Hide Desktop Menu, Show Toggler on Mobile/Tablet */
+      .nav-links a.btn-outline {
+        display: block; 
+      }
       .nav-links {
         display: none;
       }
 
       .menu-toggle {
         display: flex;
+      }
+      
+      /* Get Started button stays on the left of hamburger */
+      .nav-mobile-group .btn-outline {
+        display: flex;
+        margin-right: 0;
       }
     }
 
@@ -1249,7 +1288,7 @@
       }
       
       .logo-img { height: 75px; } 
-      .navbar.scrolled .logo-img { height: 35px; } /* Even smaller on mobile scroll */
+      .navbar.scrolled .logo-img { height: 35px; } 
       
       .insights-grid {
         grid-template-columns: 1fr;
@@ -1257,10 +1296,47 @@
       body { padding-top: 90px; }
       .cta-container h2 { font-size: 2.5rem; }
       .cta-container p { font-size: 1rem; }
+
+      /* FIX: Ensure navbar items stay vertically aligned on mobile */
+      .navbar {
+        min-height: 90px;
+        padding: 0.5rem 1rem;
+        flex-wrap: nowrap;
+        align-items: center;
+      }
+      
+      .navbar.scrolled {
+        min-height: 60px;
+        padding: 0.3rem 1rem;
+      }
+
+      .nav-mobile-group {
+        height: auto;
+        gap: 8px;
+      }
+
+      .nav-mobile-group .btn-outline {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+
+      .menu-toggle span {
+        width: 22px;
+        height: 2.5px;
+        margin: 3px 0;
+      }
     }
 
     @media (max-width: 640px) {
-      .navbar { padding: 0.8rem 1rem; }
+      .navbar { 
+        padding: 0.5rem 0.8rem; 
+        min-height: 80px;
+      }
+      .navbar.scrolled {
+        min-height: 55px;
+        padding: 0.2rem 0.8rem;
+      }
       .hero-headline { font-size: 2.4rem; }
       .mission-card { padding: 2rem 1.5rem; }
       .service-card { padding: 1.5rem 1.5rem 1.8rem; }
@@ -1273,16 +1349,47 @@
       .cta-btn-solid, .cta-btn-outline { width: 100%; justify-content: center; }
       .measuring-impact-wrapper { padding: 30px 20px; }
       .impact-commitment-box { padding: 30px 20px; }
-      body { padding-top: 140px; }
-      .logo-img { height: 65px; } 
+      body { padding-top: 100px; }
+      .logo-img { height: 60px; } 
       .navbar.scrolled .logo-img { height: 30px; }
       .side-drawer { width: 280px; }
+
+      .nav-mobile-group {
+        gap: 6px;
+      }
+
+      .nav-mobile-group .btn-outline {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.65rem;
+        border-width: 1.2px;
+      }
+
+      .menu-toggle span {
+        width: 20px;
+        height: 2px;
+        margin: 2.5px 0;
+      }
     }
 
     @media (max-width: 450px) {
       .hero-headline { font-size: 2rem; }
       .what-we-do h2 { font-size: 1.8rem; }
       .cta-container h2 { font-size: 1.8rem; }
+      
+      .navbar { min-height: 70px; }
+      .logo-img { height: 50px; }
+      .navbar.scrolled .logo-img { height: 28px; }
+      
+      .nav-mobile-group .btn-outline {
+        font-size: 0.6rem;
+        padding: 0.25rem 0.5rem;
+      }
+      
+      .menu-toggle span {
+        width: 18px;
+        height: 2px;
+        margin: 2px 0;
+      }
     }
 
     /* CHANGED FROM DEFAULT TO POINTER FOR ALL CLICKABLE LINKS */
@@ -1294,10 +1401,10 @@
 <body>
   <div class="container">
 
-    <!-- Navigation (NOW SHRINKS DRASTICALLY ON SCROLL) -->
+    <!-- Navigation -->
     <header class="navbar" id="navbar">
       <a href="#home" class="logo-container">
-        <img src="logo.png" alt="Verdant Bridge Africa Limited" class="logo-img">
+        <img src="logo.png" alt="Verdant Bridge" class="logo-img">
         <span class="logo-text">Verdant Bridge</span>
       </a>
 
@@ -1313,14 +1420,19 @@
         <a href="#contact">Contact</a>
         
         <a href="login.html" class="btn-login-outline">Login</a>
-        <a href="login.html" class="btn-outline"><i class="fas fa-arrow-right"></i> Get Started</a>
       </div>
 
-      <!-- MOBILE MENU TOGGLER (HAMBURGER ICON) -->
-      <div class="menu-toggle" onclick="openMenu()">
-        <span></span>
-        <span></span>
-        <span></span>
+      <!-- MOBILE RIGHT SIDE GROUPING: Get Started (LEFT) + Hamburger (RIGHT) -->
+      <div class="nav-mobile-group">
+        <!-- GET STARTED BUTTON - Now on the LEFT of hamburger -->
+        <a href="login.html" class="btn-outline"><i class="fas fa-arrow-right"></i> Get Started</a>
+
+        <!-- MOBILE MENU TOGGLER (HAMBURGER ICON) - Now on the RIGHT -->
+        <div class="menu-toggle" onclick="openMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
       </div>
     </header>
 
@@ -1343,7 +1455,6 @@
       <a href="#contact" onclick="closeMenu()">Contact</a>
 
       <a href="login.html" class="btn-login-outline" onclick="closeMenu()">Login</a>
-      <a href="login.html" class="btn-outline" onclick="closeMenu()"><i class="fas fa-arrow-right"></i> Get Started</a>
     </div>
 
     <!-- 1. HERO SECTION (ID: home) -->
@@ -1582,7 +1693,7 @@
         <div class="impact-header">
           <h2>Our Impact</h2>
           <p>
-            Creating Lasting Value Across Africa’s Agricultural Value Chain<br><br>
+            Creating Lasting Value Across Africa's Agricultural Value Chain<br><br>
             At Verdant Bridge, success is measured not only by business growth but by the positive impact we create for manufacturers, distributors, retailers, farmers, and communities.<br><br>
             Every partnership we build is designed to strengthen agricultural markets, improve access to quality inputs, encourage responsible product use, and contribute to a more productive and sustainable agricultural sector across East Africa.
           </p>
@@ -1758,7 +1869,7 @@
         <div class="partners-cta-box">
           <h3>Become a Partner</h3>
           <p>We welcome partnerships with organizations committed to advancing agriculture across Africa through innovation, collaboration, and sustainable market development.</p>
-          <p style="font-weight: 500; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.4);">Let’s build stronger agricultural markets together.</p>
+          <p style="font-weight: 500; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.4);">Let's build stronger agricultural markets together.</p>
         </div>
 
       </div>
@@ -1881,7 +1992,7 @@
       </div>
     </div>
 
-    <!-- 8. OUR VALUES (TRANSPARENT) (ID: contact) -->
+    <!-- 8. OUR VALUES (ID: contact) -->
     <div class="values-section-wrapper" id="contact">
       <div class="values-container">
         <div class="values-header">
@@ -1929,12 +2040,12 @@
 
     <!-- 10. FOOTER -->
     <div class="footer-note">
-      <i class="fas fa-seedling" style="color: #2d6a4f;"></i> &copy; 2026 Verdant Bridge Africa Limited. All rights reserved.
+      <i class="fas fa-seedling" style="color: #2d6a4f;"></i> &copy; 2026 Verdant Bridge Limited. All rights reserved.
     </div>
 
   </div>
 
-  <!-- JAVASCRIPT FOR THE MOBILE SIDE MENU -->
+  <!-- JAVASCRIPT FOR THE MOBILE SIDE MENU & SCROLL -->
   <script>
     function openMenu() {
       document.getElementById("sideDrawer").classList.add("open");
@@ -1949,7 +2060,7 @@
     /* JAVASCRIPT FOR SHRINKING NAVBAR ON SCROLL */
     window.addEventListener('scroll', function() {
       var navbar = document.getElementById("navbar");
-      if (window.scrollY > 50) { /* If scrolled down 50px */
+      if (window.scrollY > 50) {
         navbar.classList.add("scrolled");
       } else {
         navbar.classList.remove("scrolled");
