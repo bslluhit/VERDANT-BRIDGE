@@ -319,6 +319,7 @@
       text-align: center;
       font-family: system-ui, -apple-system, sans-serif;
       border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
     .ecosystem-wrapper .eco-label {
@@ -469,7 +470,7 @@
       border-radius: 20px;
       padding: 40px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
-      transition: 0.3s;
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       text-align: left;
     }
     
@@ -507,6 +508,27 @@
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
+
+    /* ----- ANIMATIONS (FADE-UP ON SCROLL) ----- */
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: opacity, visibility;
+    }
+
+    .fade-in-section.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Staggered Delays for Grid Items */
+    .journey-grid .fade-in-section:nth-child(1) { transition-delay: 0.1s; }
+    .journey-grid .fade-in-section:nth-child(2) { transition-delay: 0.2s; }
+    .journey-grid .fade-in-section:nth-child(3) { transition-delay: 0.3s; }
+    .journey-grid .fade-in-section:nth-child(4) { transition-delay: 0.4s; }
+    .journey-grid .fade-in-section:nth-child(5) { transition-delay: 0.5s; }
+    .journey-grid .fade-in-section:nth-child(6) { transition-delay: 0.6s; }
 
     /* ----- RESPONSIVENESS ----- */
     @media (max-width: 1050px) {
@@ -652,7 +674,7 @@
         <a href="index.html#partners">Partners</a>
         <a href="index.html#training">Training & Onboarding</a>
         <a href="index.html#insights">Insights & Innovation</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="contact.html">Contact</a>
 
         <!-- UPDATED: Linked to login.html -->
         <a href="login.html" class="btn-outline"><i class="fas fa-arrow-right"></i> Get Started</a>
@@ -688,33 +710,33 @@
       <a href="index.html#partners" onclick="closeMenu()">Partners</a>
       <a href="index.html#training" onclick="closeMenu()">Training & Onboarding</a>
       <a href="index.html#insights" onclick="closeMenu()">Insights & Innovation</a>
-      <a href="index.html#contact" onclick="closeMenu()">Contact</a>
+      <a href="contact.html" onclick="closeMenu()">Contact</a>
 
       <!-- UPDATED: Linked to login.html -->
       <a href="login.html" class="btn-outline" onclick="closeMenu()"><i class="fas fa-arrow-right"></i> Get Started</a>
     </div>
 
     <!-- The Full Story Text -->
-    <div class="story-content">
-      <h1>Building the Bridge Between Global Agricultural Innovation and African Markets</h1>
+    <div class="story-content fade-in-section">
+      <h1 class="fade-in-section">Building the Bridge Between Global Agricultural Innovation and African Markets</h1>
 
-      <p>Agriculture is the foundation of Africa's economy, supporting millions of livelihoods and playing a vital role in food security, economic growth, and sustainable development. Yet despite remarkable advances in agricultural science and technology around the world, many innovative products and solutions struggle to reach the farmers and businesses that need them most.</p>
+      <p class="fade-in-section">Agriculture is the foundation of Africa's economy, supporting millions of livelihoods and playing a vital role in food security, economic growth, and sustainable development. Yet despite remarkable advances in agricultural science and technology around the world, many innovative products and solutions struggle to reach the farmers and businesses that need them most.</p>
 
-      <p>International manufacturers often face complex regulatory environments, fragmented distribution systems, and limited local market knowledge when expanding into Africa. At the same time, distributors, retailers, and farmers seek greater access to quality agricultural inputs, trusted partnerships, technical expertise, and the latest innovations shaping global agriculture.</p>
+      <p class="fade-in-section">International manufacturers often face complex regulatory environments, fragmented distribution systems, and limited local market knowledge when expanding into Africa. At the same time, distributors, retailers, and farmers seek greater access to quality agricultural inputs, trusted partnerships, technical expertise, and the latest innovations shaping global agriculture.</p>
 
-      <h2>Verdant Bridge was founded to bridge these gaps.</h2>
+      <h2 class="fade-in-section">Verdant Bridge was founded to bridge these gaps.</h2>
 
-      <p>We are a market development and strategic partnership company dedicated to connecting international agricultural manufacturers with East Africa's agricultural ecosystem. Through market entry strategy, distribution network development, business representation, training, market intelligence, and long-term partnership support, we help organizations establish, grow, and succeed across the region.</p>
+      <p class="fade-in-section">We are a market development and strategic partnership company dedicated to connecting international agricultural manufacturers with Africa's agricultural ecosystem. Through market entry strategy, distribution network development, business representation, training, market intelligence, and long-term partnership support, we help organizations establish, grow, and succeed across the continent.</p>
 
-      <p>Our purpose extends beyond facilitating business transactions. We are committed to strengthening the agricultural value chain by building meaningful relationships, promoting knowledge sharing, encouraging responsible product stewardship, and supporting sustainable agricultural development.</p>
+      <p class="fade-in-section">Our purpose extends beyond facilitating business transactions. We are committed to strengthening the agricultural value chain by building meaningful relationships, promoting knowledge sharing, encouraging responsible product stewardship, and supporting sustainable agricultural development.</p>
 
-      <p>We believe the future of African agriculture will be shaped by collaboration between global innovators and local stakeholders. By connecting manufacturers, distributors, retailers, governments, development organizations, research institutions, and farming communities, we create opportunities that generate value across the entire ecosystem.</p>
+      <p class="fade-in-section">We believe the future of African agriculture will be shaped by collaboration between global innovators and local stakeholders. By connecting manufacturers, distributors, retailers, governments, development organizations, research institutions, and farming communities, we create opportunities that generate value across the entire ecosystem.</p>
 
-      <p>As we grow, our ambition is to become Africa's trusted gateway for agricultural market development—a company recognized for connecting innovation with opportunity, strengthening partnerships, and helping build a more productive, resilient, and sustainable agricultural future for the continent.</p>
+      <p class="fade-in-section">As we grow, our ambition is to become Africa's trusted gateway for agricultural market development—a company recognized for connecting innovation with opportunity, strengthening partnerships, and helping build a more productive, resilient, and sustainable agricultural future for the continent.</p>
     </div>
 
     <!-- ECOSYSTEM STRUCTURE -->
-    <div class="ecosystem-wrapper">
+    <div class="ecosystem-wrapper fade-in-section">
       <span class="eco-label">ECOSYSTEM STRUCTURE</span>
       <h2>Verdant Bridge Limited</h2>
 
@@ -791,43 +813,43 @@
     </div>
 
     <!-- OUR JOURNEY SECTION (NEW GRID LAYOUT) -->
-    <div class="journey-section">
-      <h2>Our Journey</h2>
+    <div class="journey-section fade-in-section">
+      <h2 class="fade-in-section">Our Journey</h2>
 
       <div class="journey-grid">
         
         <!-- 1. Left -->
-        <div class="journey-card">
+        <div class="journey-card fade-in-section">
           <h3>The Vision</h3>
           <p>Every meaningful journey begins with a vision. Verdant Bridge was founded on the belief that global agricultural innovation should be more accessible to African markets, creating opportunities for businesses, farmers, and communities alike.</p>
         </div>
 
         <!-- 2. Right -->
-        <div class="journey-card">
+        <div class="journey-card fade-in-section">
           <h3>The Foundation</h3>
-          <p>We established Verdant Bridge to bridge the gap between international agricultural manufacturers and East Africa's agricultural ecosystem through strategic partnerships, market development, and local expertise.</p>
+          <p>We established Verdant Bridge to bridge the gap between international agricultural manufacturers and Africa's agricultural ecosystem through strategic partnerships, market development, and local expertise.</p>
         </div>
 
         <!-- 3. Left -->
-        <div class="journey-card">
+        <div class="journey-card fade-in-section">
           <h3>Building Connections</h3>
           <p>We are developing a trusted network of manufacturers, distributors, retailers, cooperatives, government institutions, research organizations, and development partners to strengthen the agricultural value chain.</p>
         </div>
 
         <!-- 4. Right -->
-        <div class="journey-card">
+        <div class="journey-card fade-in-section">
           <h3>Driving Growth</h3>
-          <p>Through market entry support, distribution development, business representation, training, and market intelligence, we help our partners establish strong foundations for long-term growth across East Africa.</p>
+          <p>Through market entry support, distribution development, business representation, training, and market intelligence, we help our partners establish strong foundations for long-term growth across Africa.</p>
         </div>
 
         <!-- 5. Left -->
-        <div class="journey-card">
+        <div class="journey-card fade-in-section">
           <h3>Creating Impact</h3>
           <p>Our commitment extends beyond business. We strive to improve market access, encourage responsible product stewardship, promote knowledge sharing, and contribute to sustainable agricultural development.</p>
         </div>
 
         <!-- 6. Right -->
-        <div class="journey-card">
+        <div class="journey-card fade-in-section">
           <h3>Looking Ahead</h3>
           <p>Our vision is to become Africa's trusted agricultural market development partner—connecting global innovation with local opportunity and building stronger agricultural markets across the continent.</p>
         </div>
@@ -836,8 +858,8 @@
     </div>
 
     <!-- Footer -->
-    <div class="footer-note">
-      <i class="fas fa-seedling" style="color: #2d6a4f;"></i> &copy; 2026 Verdant Bridge Limited. All rights reserved.
+    <div class="footer-note fade-in-section">
+      &copy; 2026 Verdant Bridge Limited. All rights reserved.
     </div>
 
   </div>
@@ -863,6 +885,23 @@
         navbar.classList.remove("scrolled");
       }
     });
+
+    /* SCROLL ANIMATION TRIGGER */
+    const observerOptions = {
+      threshold: 0.15, // Triggers when 15% of the element is visible
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, observerOptions);
+
+    // Select all elements with the .fade-in-section class
+    const sections = document.querySelectorAll('.fade-in-section');
+    sections.forEach((el) => observer.observe(el));
   </script>
 
 </body>
