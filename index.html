@@ -126,30 +126,7 @@
       color: #1e462b;
     }
 
-    /* BUTTONS */
-    .btn-login-outline {
-      border: 1.5px solid #ffffff;
-      background: transparent;
-      padding: 0.5rem 1.2rem;
-      border-radius: 40px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #ffffff;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
-    }
-    
-    .navbar.scrolled .btn-login-outline {
-      border-color: #1e462b;
-      color: #1e462b;
-      text-shadow: none;
-      padding: 0.25rem 1rem;
-      font-size: 0.8rem;
-    }
-    .btn-login-outline:hover { border-color: #2d6a4f; color: #2d6a4f; background: rgba(255, 255, 255, 0.8); }
-    .navbar.scrolled .btn-login-outline:hover { background: rgba(45, 106, 79, 0.05); }
-
+    /* BUTTONS - Get Started button in nav */
     .btn-outline {
       border: 1.5px solid #ffffff;
       background: transparent;
@@ -210,14 +187,6 @@
     .navbar.scrolled .menu-toggle span {
       background-color: #1e462b;
       box-shadow: none;
-    }
-
-    /* GET STARTED BUTTON - ON THE LEFT OF HAMBURGER */
-    .nav-mobile-group .btn-outline {
-      order: 1; /* Appears before hamburger */
-      margin-right: 0;
-      display: flex;
-      align-items: center;
     }
 
     /* ----- ELEGANT SIDE DRAWER (SLIDE-IN MENU) ----- */
@@ -283,7 +252,8 @@
       padding-left: 20px;
     }
 
-    .side-drawer .btn-login-outline {
+    /* Get Started button in side drawer */
+    .side-drawer .btn-get-started {
       display: flex;
       justify-content: center;
       margin-top: 15px;
@@ -294,8 +264,13 @@
       width: auto;
       border: 1.5px solid #2d6a4f;
       color: #2d6a4f;
+      background: transparent;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
     }
-    .side-drawer .btn-login-outline:hover { background: #2d6a4f; color: white; }
+    .side-drawer .btn-get-started:hover { background: #2d6a4f; color: white; }
+    .side-drawer .btn-get-started i { margin-right: 8px; }
 
     /* Dark Overlay behind the menu */
     .overlay {
@@ -576,7 +551,159 @@
       margin-bottom: 0;
     }
 
-    /* ----- WHY VERDANT BRIDGE (NEW SECTION) ----- */
+    /* ----- LATEST NEWS SECTION (ADDED BACK) ----- */
+    .news-section-wrapper {
+      padding: 4rem 0 2rem 0;
+      border-top: 1px solid rgba(226, 238, 233, 0.5);
+      border-bottom: 1px solid rgba(226, 238, 233, 0.5);
+    }
+
+    .news-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .news-header {
+      margin-bottom: 3rem;
+    }
+
+    .news-header .section-label {
+      display: inline-block;
+      background: #e3f0eb;
+      color: #1a5a4c;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      cursor: default;
+    }
+
+    .news-header h2 {
+      color: #ffffff;
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+
+    /* NEWS CARDS (3 ITEMS) */
+    .news-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      overflow: hidden; 
+      border: 1px solid rgba(240, 247, 244, 0.8);
+      box-shadow: 0 6px 16px rgba(0, 20, 16, 0.03);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      flex-direction: column;
+    }
+    .news-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(45, 106, 79, 0.1);
+    }
+
+    .news-card-image-wrapper {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      background-color: #e2ebe6;
+    }
+    .news-card-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .news-text-content {
+      padding: 1.5rem 1.8rem 1.8rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .news-date {
+      font-size: 0.8rem;
+      color: #6b8a7e;
+      margin-bottom: 6px;
+    }
+    .news-date i {
+      margin-right: 4px;
+    }
+    .news-category {
+      display: inline-block;
+      background: #eaf6f2;
+      color: #1a5a4c;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 0.8rem;
+      align-self: flex-start;
+    }
+    .news-text-content h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0f2b29;
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+    .news-text-content p {
+      color: #2f4d49;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+    .news-read-more {
+      color: #1f6d5c;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.15s;
+      align-self: flex-start;
+      cursor: pointer;
+      margin-top: auto;
+    }
+    
+    .news-footer {
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .news-view-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 0.6rem 2rem;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 40px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .news-view-all:hover {
+      background: #ffffff;
+      color: #1e462b;
+      border-color: #ffffff;
+    }
+
+    /* ----- WHY VERDANT BRIDGE ----- */
     .why-vb-wrapper {
       padding: 4rem 0;
       border-top: 1px solid rgba(226, 238, 233, 0.5);
@@ -668,7 +795,7 @@
       margin: 0;
     }
 
-    /* ----- WHAT WE DO (UPDATED SERVICES) ----- */
+    /* ----- WHAT WE DO ----- */
     .what-we-do {
       padding: 4rem 0 4rem 0;
       border-top: 1px solid #e2eee9;
@@ -788,7 +915,7 @@
       letter-spacing: 1px;
     }
 
-    /* ----- OUR IMPACT SECTION (UPDATED WITH NEW CONTENT) ----- */
+    /* ----- OUR IMPACT ----- */
     .impact-section-wrapper {
       background-color: transparent; 
       padding: 80px 20px;
@@ -920,7 +1047,7 @@
       max-width: 900px;
     }
 
-    /* ----- PARTNERS SECTION (TRANSPARENT BACKGROUND, WHITE TEXT) ----- */
+    /* ----- PARTNERS ----- */
     .partners-section-wrapper {
       background-color: transparent; 
       padding: 80px 20px;
@@ -1039,7 +1166,7 @@
       text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
 
-    /* ----- TRAINING & ONBOARDING SECTION (TRANSPARENT) ----- */
+    /* ----- TRAINING & ONBOARDING ----- */
     .training-section-wrapper {
       background-color: transparent; 
       padding: 80px 20px;
@@ -1106,12 +1233,11 @@
       margin: 0;
     }
 
-    /* ----- INSIGHTS & INNOVATION SECTION (GREEN TEXT) ----- */
+    /* ----- INSIGHTS & INNOVATION ----- */
     .insights-section-wrapper {
       background-color: transparent; 
       padding: 80px 20px;
       width: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     .insights-container {
@@ -1163,7 +1289,7 @@
     }
 
     .insight-category h3 {
-      color: #1e462b; /* GREEN TEXT */
+      color: #1e462b; 
       font-size: 1.2rem;
       font-weight: 600;
       margin-bottom: 15px;
@@ -1184,637 +1310,70 @@
     }
 
     .insight-category ul li {
-      color: #1e462b; /* GREEN TEXT */
+      color: #1e462b; 
       font-size: 0.95rem;
       line-height: 1.6;
       padding: 4px 0;
       border-bottom: 1px dashed rgba(229, 231, 235, 0.5);
     }
+
+    /* ----- WHO WE SERVE ----- */
+    .who-we-serve-wrapper { background-color: transparent; padding: 80px 20px; width: 100%; border-top: 1px solid rgba(226, 238, 233, 0.5); border-bottom: 1px solid rgba(226, 238, 233, 0.5); }
+    .who-we-serve-container { max-width: 1200px; margin: 0 auto; }
+    .who-we-serve-header { text-align: center; margin-bottom: 50px; }
+    .who-we-serve-header h2 { color: #ffffff; font-size: 3rem; margin: 0 0 15px 0; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .who-we-serve-header h3 { color: #ffffff; font-size: 1.6rem; font-weight: 500; margin-bottom: 15px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .who-we-serve-header p { color: #ffffff; font-size: 1.1rem; max-width: 800px; margin: 0 auto; line-height: 1.6; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+    .who-we-serve-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .who-we-serve-card { background-color: rgba(255, 255, 255, 0.92); border-radius: 16px; padding: 35px; border: 1px solid rgba(240, 247, 244, 0.8); box-shadow: 0 4px 16px rgba(0, 20, 16, 0.03); text-align: left; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); height: 100%; display: flex; flex-direction: column; }
+    .who-we-serve-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(45, 106, 79, 0.1); }
+    .who-we-serve-card .icon-wrap { background: #eaf6f2; width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #1b6b59; font-size: 1.3rem; margin-bottom: 1.2rem; }
+    .who-we-serve-card h4 { color: #0f2b29; font-size: 1.3rem; font-weight: 600; margin-bottom: 10px; line-height: 1.2; }
+    .who-we-serve-card p { color: #2f4d49; font-size: 0.98rem; line-height: 1.6; margin: 0; }
+
+    /* ----- OUR VALUES ----- */
+    .values-section-wrapper { background-color: transparent; padding: 80px 20px; width: 100%; font-family: 'Georgia', serif; border-top: 1px solid rgba(226, 238, 233, 0.5); }
+    .values-container { max-width: 1100px; margin: 0 auto; text-align: center; }
+    .values-header h2 { color: #ffffff; font-size: 3.2rem; margin: 0 0 15px 0; font-weight: normal; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .values-header p { color: #ffffff; font-family: sans-serif; font-size: 1.1rem; max-width: 700px; margin: 0 auto 60px auto; line-height: 1.6; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+    .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .value-card { background-color: rgba(255, 255, 255, 0.92); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 20px; padding: 40px; text-align: left; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .value-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); }
+    .value-card h3 { color: #1e462b; font-family: 'Georgia', serif; font-size: 1.8rem; font-weight: normal; margin: 0 0 15px 0; }
+    .value-card p { color: #2f4d49; font-family: sans-serif; font-size: 1rem; line-height: 1.7; margin: 0; }
+
+    /* ----- THE CHALLENGE WE SOLVE ----- */
+    .challenge-section-wrapper { background-color: transparent; padding: 80px 20px; width: 100%; border-top: 1px solid rgba(226, 238, 233, 0.5); border-bottom: 1px solid rgba(226, 238, 233, 0.5); }
+    .challenge-container { max-width: 1000px; margin: 0 auto; text-align: center; }
+    .challenge-container h2 { color: #ffffff; font-size: 3rem; margin: 0 0 15px 0; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .challenge-container h3 { color: #ffffff; font-size: 1.6rem; font-weight: 500; margin-bottom: 30px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .challenge-container p { color: #ffffff; font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px; text-shadow: 0 1px 3px rgba(0,0,0,0.3); text-align: left; max-width: 950px; margin-left: auto; margin-right: auto; }
     
-    .insight-category ul li:last-child {
-      border-bottom: none;
-    }
-
-    .insight-category ul li::before {
-      content: "•";
-      color: #2d6a4f;
-      font-weight: bold;
-      display: inline-block;
-      width: 1em;
-      margin-left: 0;
-    }
-
-    /* ----- WHO WE SERVE (NEW SECTION) ----- */
-    .who-we-serve-wrapper {
-      background-color: transparent;
-      padding: 80px 20px;
-      width: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      border-top: 1px solid rgba(226, 238, 233, 0.5);
-      border-bottom: 1px solid rgba(226, 238, 233, 0.5);
-    }
-
-    .who-we-serve-container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .who-we-serve-header {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-
-    .who-we-serve-header h2 {
-      color: #ffffff;
-      font-size: 3rem;
-      margin: 0 0 15px 0;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-
-    .who-we-serve-header h3 {
-      color: #ffffff;
-      font-size: 1.6rem;
-      font-weight: 500;
-      margin-bottom: 15px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-
-    .who-we-serve-header p {
-      color: #ffffff;
-      font-size: 1.1rem;
-      max-width: 800px;
-      margin: 0 auto;
-      line-height: 1.6;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
-    }
-
-    .who-we-serve-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
-    }
-
-    .who-we-serve-card {
-      background-color: rgba(255, 255, 255, 0.92);
-      border-radius: 16px;
-      padding: 35px;
-      border: 1px solid rgba(240, 247, 244, 0.8);
-      box-shadow: 0 4px 16px rgba(0, 20, 16, 0.03);
-      text-align: left;
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .who-we-serve-card:hover {
-      transform: translateY(-8px) scale(1.02);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(45, 106, 79, 0.1);
-    }
-
-    .who-we-serve-card .icon-wrap {
-      background: #eaf6f2;
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #1b6b59;
-      font-size: 1.3rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .who-we-serve-card .icon-wrap i { animation: float 4s ease-in-out infinite; animation-delay: 2s; }
-
-    .who-we-serve-card h4 {
-      color: #0f2b29;
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
-
-    .who-we-serve-card p {
-      color: #2f4d49;
-      font-size: 0.98rem;
-      line-height: 1.6;
-      margin: 0;
-    }
-
-    /* ----- OUR VALUES SECTION (TRANSPARENT) ----- */
-    .values-section-wrapper {
-      background-color: transparent; 
-      padding: 80px 20px;
-      width: 100%;
-      font-family: 'Georgia', serif;
-      border-top: 1px solid rgba(226, 238, 233, 0.5);
-    }
-
-    .values-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .values-header h2 {
-      color: #ffffff; 
-      font-size: 3.2rem;
-      margin: 0 0 15px 0;
-      font-weight: normal;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-
-    .values-header p {
-      color: #ffffff; 
-      font-family: sans-serif;
-      font-size: 1.1rem;
-      max-width: 700px;
-      margin: 0 auto 60px auto;
-      line-height: 1.6;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-    }
-
-    .values-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-    }
-
-    .value-card {
-      background-color: rgba(255, 255, 255, 0.92); 
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 20px;
-      padding: 40px;
-      text-align: left;
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    
-    .value-card:hover {
-      transform: translateY(-8px) scale(1.02);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-    }
-
-    .value-card h3 {
-      color: #1e462b; 
-      font-family: 'Georgia', serif;
-      font-size: 1.8rem;
-      font-weight: normal;
-      margin: 0 0 15px 0;
-    }
-
-    .value-card p {
-      color: #2f4d49; 
-      font-family: sans-serif;
-      font-size: 1rem;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    /* ----- THE CHALLENGE WE SOLVE (NEW SECTION) ----- */
-    .challenge-section-wrapper {
-      background-color: transparent;
-      padding: 80px 20px;
-      width: 100%;
-      border-top: 1px solid rgba(226, 238, 233, 0.5);
-      border-bottom: 1px solid rgba(226, 238, 233, 0.5);
-    }
-
-    .challenge-container {
-      max-width: 1000px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .challenge-container h2 {
-      color: #ffffff;
-      font-size: 3rem;
-      margin: 0 0 15px 0;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-
-    .challenge-container h3 {
-      color: #ffffff;
-      font-size: 1.6rem;
-      font-weight: 500;
-      margin-bottom: 30px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-
-    .challenge-container p {
-      color: #ffffff;
-      font-size: 1.1rem;
-      line-height: 1.7;
-      margin-bottom: 20px;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
-      text-align: left;
-      max-width: 950px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    
-    .challenge-container p:last-child {
-      margin-bottom: 0;
-    }
-
-    .challenge-divider {
-      display: block;
-      color: #b0cbc3;
-      margin: 40px 0;
-      font-weight: 300;
-      letter-spacing: 2px;
-      text-align: center;
-      opacity: 0.5;
-    }
-
-    /* ----- CTA SECTION (UPDATED) ----- */
-    .cta-section-wrapper {
-      background-color: transparent; 
-      padding: 80px 20px;
-      width: 100%;
-      border-top: 1px solid rgba(226, 238, 233, 0.5);
-    }
-
-    .cta-container {
-      max-width: 950px;
-      margin: 0 auto;
-      background-color: transparent; 
-      padding: 70px 40px;
-      text-align: center;
-    }
-
-    .cta-container h2 {
-      font-family: 'Georgia', serif;
-      color: #ffffff; 
-      font-size: 3.2rem;
-      font-weight: normal;
-      line-height: 1.2;
-      margin: 0 0 20px 0;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-
-    .cta-container p {
-      color: #ffffff; 
-      font-family: sans-serif;
-      font-size: 1.15rem;
-      max-width: 650px;
-      margin: 0 auto 40px auto;
-      line-height: 1.6;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-    }
-
-    .cta-actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .cta-btn-solid {
-      display: inline-flex;
-      align-items: center;
-      background-color: #2d6a4f;
-      color: white;
-      padding: 16px 32px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.1rem;
-      transition: background-color 0.3s ease;
-      cursor: pointer; 
-      position: relative;
-      overflow: hidden;
-    }
+    /* ----- CTA SECTION ----- */
+    .cta-section-wrapper { background-color: transparent; padding: 80px 20px; width: 100%; border-top: 1px solid rgba(226, 238, 233, 0.5); }
+    .cta-container { max-width: 950px; margin: 0 auto; background-color: transparent; padding: 70px 40px; text-align: center; }
+    .cta-container h2 { font-family: 'Georgia', serif; color: #ffffff; font-size: 3.2rem; font-weight: normal; line-height: 1.2; margin: 0 0 20px 0; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .cta-container p { color: #ffffff; font-family: sans-serif; font-size: 1.15rem; max-width: 650px; margin: 0 auto 40px auto; line-height: 1.6; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
+    .cta-actions { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .cta-btn-solid { display: inline-flex; align-items: center; background-color: #2d6a4f; color: white; padding: 16px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: background-color 0.3s ease; position: relative; overflow: hidden; }
     .cta-btn-solid:hover { background-color: #1b4332; }
-    .cta-btn-solid i { margin-left: 10px; font-size: 0.9rem; }
-
-    .cta-btn-outline {
-      display: inline-flex;
-      align-items: center;
-      background-color: transparent;
-      border: 2px solid #ffffff;
-      color: #ffffff;
-      padding: 14px 32px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.1rem;
-      transition: all 0.3s ease;
-      cursor: pointer; 
-      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
-    }
-    .cta-btn-outline:hover {
-      background-color: #ffffff;
-      color: #1e462b;
-    }
+    .cta-btn-outline { display: inline-flex; align-items: center; background-color: transparent; border: 2px solid #ffffff; color: #ffffff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: all 0.3s ease; }
 
     /* ----- Footer ----- */
-    .footer-note {
-      display: flex;
-      justify-content: flex-end;
-      padding: 1.8rem 0 3rem 0;
-      margin-top: 1rem;
-      color: #ffffff; 
-      font-weight: 400;
-      font-size: 0.9rem;
-      letter-spacing: 0.3px;
-      align-items: center;
-      gap: 0.5rem;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
-    }
+    .footer-note { display: flex; justify-content: flex-end; padding: 1.8rem 0 3rem 0; margin-top: 1rem; color: #ffffff; font-weight: 400; font-size: 0.9rem; letter-spacing: 0.3px; align-items: center; gap: 0.5rem; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
 
-    /* ----- ANIMATIONS (FADE-UP ON SCROLL) ----- */
-    .fade-in-section {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      will-change: opacity, visibility;
-    }
-
-    .fade-in-section.is-visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* NEW ANIMATION: Staggered Slide-ins */
-    .slide-in-left {
-      opacity: 0;
-      transform: translateX(-60px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-    .slide-in-left.is-visible {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .slide-in-right {
-      opacity: 0;
-      transform: translateX(60px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-    .slide-in-right.is-visible {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    /* NEW ANIMATION: Floating Icons */
-    @keyframes float {
-      0% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-      100% { transform: translateY(0px); }
-    }
-
-    /* NEW ANIMATION: Shimmering Text */
-    @keyframes shimmer {
-      0% { background-position: -200% center; }
-      100% { background-position: 200% center; }
-    }
-
-    /* Staggered Delays for Grid Items */
-    .mission-section .fade-in-section:nth-child(1) { transition-delay: 0.1s; }
-    .mission-section .fade-in-section:nth-child(2) { transition-delay: 0.2s; }
-
-    .why-vb-grid .fade-in-section:nth-child(1) { transition-delay: 0.1s; }
-    .why-vb-grid .fade-in-section:nth-child(2) { transition-delay: 0.2s; }
-    .why-vb-grid .fade-in-section:nth-child(3) { transition-delay: 0.3s; }
-    .why-vb-grid .fade-in-section:nth-child(4) { transition-delay: 0.4s; }
-
-    .services-grid .fade-in-section:nth-child(1) { transition-delay: 0.1s; }
-    .services-grid .fade-in-section:nth-child(2) { transition-delay: 0.2s; }
-    .services-grid .fade-in-section:nth-child(3) { transition-delay: 0.3s; }
-    .services-grid .fade-in-section:nth-child(4) { transition-delay: 0.4s; }
-    .services-grid .fade-in-section:nth-child(5) { transition-delay: 0.5s; }
-    .services-grid .fade-in-section:nth-child(6) { transition-delay: 0.6s; }
-    .services-grid .fade-in-section:nth-child(7) { transition-delay: 0.7s; }
-    .services-grid .fade-in-section:nth-child(8) { transition-delay: 0.8s; }
-    .services-grid .fade-in-section:nth-child(9) { transition-delay: 0.9s; }
-    .services-grid .fade-in-section:nth-child(10) { transition-delay: 1.0s; }
-
-    .impact-grid .fade-in-section:nth-child(1) { transition-delay: 0.1s; }
-    .impact-grid .fade-in-section:nth-child(2) { transition-delay: 0.2s; }
-    .impact-grid .fade-in-section:nth-child(3) { transition-delay: 0.3s; }
-    .impact-grid .fade-in-section:nth-child(4) { transition-delay: 0.1s; }
-    .impact-grid .fade-in-section:nth-child(5) { transition-delay: 0.2s; }
-    .impact-grid .fade-in-section:nth-child(6) { transition-delay: 0.3s; }
-    .impact-grid .fade-in-section:nth-child(7) { transition-delay: 0.4s; }
-    .impact-grid .fade-in-section:nth-child(8) { transition-delay: 0.5s; }
-
-    .who-we-serve-grid .fade-in-section:nth-child(1) { transition-delay: 0.1s; }
-    .who-we-serve-grid .fade-in-section:nth-child(2) { transition-delay: 0.2s; }
-    .who-we-serve-grid .fade-in-section:nth-child(3) { transition-delay: 0.3s; }
-    .who-we-serve-grid .fade-in-section:nth-child(4) { transition-delay: 0.4s; }
-    .who-we-serve-grid .fade-in-section:nth-child(5) { transition-delay: 0.5s; }
-    .who-we-serve-grid .fade-in-section:nth-child(6) { transition-delay: 0.6s; }
-    .who-we-serve-grid .fade-in-section:nth-child(7) { transition-delay: 0.7s; }
-    .who-we-serve-grid .fade-in-section:nth-child(8) { transition-delay: 0.8s; }
-    .who-we-serve-grid .fade-in-section:nth-child(9) { transition-delay: 0.9s; }
-    .who-we-serve-grid .fade-in-section:nth-child(10) { transition-delay: 1.0s; }
-
-    .values-grid .fade-in-section:nth-child(1) { transition-delay: 0.1s; }
-    .values-grid .fade-in-section:nth-child(2) { transition-delay: 0.2s; }
-    .values-grid .fade-in-section:nth-child(3) { transition-delay: 0.3s; }
-    .values-grid .fade-in-section:nth-child(4) { transition-delay: 0.4s; }
+    /* ----- ANIMATIONS ----- */
+    .fade-in-section { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); will-change: opacity, visibility; }
+    .fade-in-section.is-visible { opacity: 1; transform: none; }
+    @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0px); } }
 
     /* ----- RESPONSIVENESS ----- */
-    @media (max-width: 1024px) {
-      .insights-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .impact-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .who-we-serve-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 820px) {
-      .container { padding: 0 1.5rem; }
-      .hero-headline { font-size: 3rem; }
-      .mission-section { grid-template-columns: 1fr; gap: 2rem; }
-      .about-section .about-header-title { font-size: 2rem; }
-      .about-section .about-tagline { font-size: 1.5rem; }
-      
-      .why-vb-header h2 { font-size: 2.2rem; }
-      .why-vb-header h3 { font-size: 1.4rem; }
-      .why-vb-grid { grid-template-columns: 1fr; }
-
-      .services-grid { grid-template-columns: 1fr; }
-      .what-we-do h2 { font-size: 2.2rem; }
-      .training-grid { grid-template-columns: 1fr; }
-      .values-grid { grid-template-columns: 1fr; }
-      .values-header h2 { font-size: 2.5rem; }
-      
-      .challenge-container h2 { font-size: 2.5rem; }
-      .challenge-container h3 { font-size: 1.3rem; }
-      .challenge-container p { font-size: 1rem; }
-    }
-
-    @media (max-width: 1050px) {
-      /* Hide Desktop Menu, Show Toggler on Mobile/Tablet */
-      .nav-links a.btn-outline {
-        display: block; 
-      }
-      .nav-links {
-        display: none;
-      }
-
-      .menu-toggle {
-        display: flex;
-      }
-      
-      /* Get Started button stays on the left of hamburger */
-      .nav-mobile-group .btn-outline {
-        display: flex;
-        margin-right: 0;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .hero-section { padding: 50px 0; }
-      .hero-headline { font-size: 2.5rem; }
-      .hero-subtext { font-size: 1rem; }
-      .hero-actions { flex-direction: column; align-items: flex-start; }
-      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
-      
-      .mission-section { padding: 0 0 2rem 0; }
-      .mission-card { padding: 2rem 1.5rem; }
-      
-      .about-section .about-header-title { font-size: 1.8rem; }
-      .about-section .about-tagline { font-size: 1.3rem; }
-      .about-section p { font-size: 1rem; }
-      
-      .why-vb-wrapper { padding: 3rem 0; }
-      .why-vb-header { margin-bottom: 2rem; }
-      .why-vb-card { padding: 1.5rem; }
-      
-      .impact-grid { grid-template-columns: 1fr; }
-      .impact-box { padding: 30px 25px; }
-      .vision-impact-wrapper { padding: 30px 20px; }
-      
-      .who-we-serve-grid { grid-template-columns: 1fr; }
-      .who-we-serve-card { padding: 25px; }
-      
-      .challenge-section-wrapper { padding: 50px 20px; }
-      .challenge-container h2 { font-size: 2.2rem; }
-      .challenge-container h3 { font-size: 1.2rem; }
-      
-      .logo-img { height: 75px; } 
-      .navbar.scrolled .logo-img { height: 35px; } 
-      
-      .insights-grid {
-        grid-template-columns: 1fr;
-      }
-      body { padding-top: 90px; }
-      .cta-container h2 { font-size: 2.5rem; }
-      .cta-container p { font-size: 1rem; }
-
-      /* FIX: Ensure navbar items stay vertically aligned on mobile */
-      .navbar {
-        min-height: 90px;
-        padding: 0.5rem 1rem;
-        flex-wrap: nowrap;
-        align-items: center;
-      }
-      
-      .navbar.scrolled {
-        min-height: 60px;
-        padding: 0.3rem 1rem;
-      }
-
-      .nav-mobile-group {
-        height: auto;
-        gap: 8px;
-      }
-
-      .nav-mobile-group .btn-outline {
-        padding: 0.4rem 0.8rem;
-        font-size: 0.75rem;
-        white-space: nowrap;
-      }
-
-      .menu-toggle span {
-        width: 22px;
-        height: 2.5px;
-        margin: 3px 0;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .navbar { 
-        padding: 0.5rem 0.8rem; 
-        min-height: 80px;
-      }
-      .navbar.scrolled {
-        min-height: 55px;
-        padding: 0.2rem 0.8rem;
-      }
-      .hero-headline { font-size: 2.4rem; }
-      .hero-subtext { font-size: 0.95rem; }
-      .about-section .about-header-title { font-size: 1.6rem; }
-      .about-section .about-tagline { font-size: 1.2rem; }
-      .service-card { padding: 1.5rem 1.5rem 1.8rem; }
-      .footer-note { justify-content: center; }
-      .value-card { padding: 30px 20px; }
-      .value-card h3 { font-size: 1.5rem; }
-      .cta-container h2 { font-size: 2.2rem; }
-      .cta-container p { font-size: 1rem; }
-      .cta-actions { flex-direction: column; width: 100%; }
-      .cta-btn-solid, .cta-btn-outline { width: 100%; justify-content: center; }
-      body { padding-top: 100px; }
-      .logo-img { height: 60px; } 
-      .navbar.scrolled .logo-img { height: 30px; }
-      .side-drawer { width: 280px; }
-
-      .nav-mobile-group {
-        gap: 6px;
-      }
-
-      .nav-mobile-group .btn-outline {
-        padding: 0.3rem 0.6rem;
-        font-size: 0.65rem;
-        border-width: 1.2px;
-      }
-
-      .menu-toggle span {
-        width: 20px;
-        height: 2px;
-        margin: 2.5px 0;
-      }
-    }
-
-    @media (max-width: 450px) {
-      .hero-headline { font-size: 2rem; }
-      .what-we-do h2 { font-size: 1.8rem; }
-      .cta-container h2 { font-size: 1.8rem; }
-      .about-section .about-header-title { font-size: 1.4rem; }
-      .about-section .about-tagline { font-size: 1rem; }
-      
-      .navbar { min-height: 70px; }
-      .logo-img { height: 50px; }
-      .navbar.scrolled .logo-img { height: 28px; }
-      
-      .nav-mobile-group .btn-outline {
-        font-size: 0.6rem;
-        padding: 0.25rem 0.5rem;
-      }
-      
-      .menu-toggle span {
-        width: 18px;
-        height: 2px;
-        margin: 2px 0;
-      }
-    }
-
-    /* CHANGED FROM DEFAULT TO POINTER FOR ALL CLICKABLE LINKS */
-    a, .btn-primary, .btn-secondary, .btn-outline, .btn-login-outline, .cta-btn-solid, .cta-btn-outline, .link-arrow, .nav-links a, .side-drawer a, .close-btn {
-      cursor: pointer;
-    }
+    @media (max-width: 1024px) { .insights-grid { grid-template-columns: repeat(2, 1fr); } .impact-grid { grid-template-columns: 1fr 1fr; } .who-we-serve-grid { grid-template-columns: repeat(2, 1fr); } .news-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 820px) { .container { padding: 0 1.5rem; } .hero-headline { font-size: 3rem; } .mission-section { grid-template-columns: 1fr; } .about-section .about-header-title { font-size: 2rem; } .about-section .about-tagline { font-size: 1.5rem; } .why-vb-grid { grid-template-columns: 1fr; } .services-grid { grid-template-columns: 1fr; } .what-we-do h2 { font-size: 2.2rem; } .training-grid { grid-template-columns: 1fr; } .values-grid { grid-template-columns: 1fr; } .challenge-container h2 { font-size: 2.5rem; } .news-grid { grid-template-columns: 1fr 1fr; } .news-header h2 { font-size: 2.2rem; } }
+    @media (max-width: 1050px) { .nav-links { display: none; } .menu-toggle { display: flex; } .nav-mobile-group .btn-outline { display: flex; margin-right: 0; } }
+    @media (max-width: 768px) { .hero-section { padding: 50px 0; } .hero-headline { font-size: 2.5rem; } .hero-subtext { font-size: 1rem; } .hero-actions { flex-direction: column; align-items: flex-start; } .btn-primary, .btn-secondary { width: 100%; justify-content: center; } .mission-section { padding: 0 0 2rem 0; } .mission-card { padding: 2rem 1.5rem; } .about-section .about-header-title { font-size: 1.8rem; } .about-section p { font-size: 1rem; } .why-vb-wrapper { padding: 3rem 0; } .why-vb-card { padding: 1.5rem; } .impact-grid { grid-template-columns: 1fr; } .impact-box { padding: 30px 25px; } .who-we-serve-grid { grid-template-columns: 1fr; } .challenge-section-wrapper { padding: 50px 20px; } .challenge-container h2 { font-size: 2.2rem; } .logo-img { height: 75px; } .navbar.scrolled .logo-img { height: 35px; } .insights-grid { grid-template-columns: 1fr; } body { padding-top: 90px; } .cta-container h2 { font-size: 2.5rem; } .navbar { min-height: 90px; padding: 0.5rem 1rem; flex-wrap: nowrap; align-items: center; } .navbar.scrolled { min-height: 60px; padding: 0.3rem 1rem; } .nav-mobile-group { height: auto; gap: 8px; } .nav-mobile-group .btn-outline { padding: 0.4rem 0.8rem; font-size: 0.75rem; white-space: nowrap; } .menu-toggle span { width: 22px; height: 2.5px; margin: 3px 0; } .news-grid { grid-template-columns: 1fr; } .news-text-content { padding: 1.2rem 1.5rem 1.5rem 1.5rem; } .news-card-image-wrapper { height: 180px; } .news-header h2 { font-size: 1.8rem; } }
+    @media (max-width: 640px) { .navbar { padding: 0.5rem 0.8rem; min-height: 80px; } .navbar.scrolled { min-height: 55px; padding: 0.2rem 0.8rem; } .hero-headline { font-size: 2.4rem; } .about-section .about-header-title { font-size: 1.6rem; } .service-card { padding: 1.5rem 1.5rem 1.8rem; } .footer-note { justify-content: center; } .value-card { padding: 30px 20px; } .value-card h3 { font-size: 1.5rem; } .cta-container h2 { font-size: 2.2rem; } .cta-actions { flex-direction: column; width: 100%; } .cta-btn-solid, .cta-btn-outline { width: 100%; justify-content: center; } body { padding-top: 100px; } .logo-img { height: 60px; } .navbar.scrolled .logo-img { height: 30px; } .side-drawer { width: 280px; } .nav-mobile-group { gap: 6px; } .nav-mobile-group .btn-outline { padding: 0.3rem 0.6rem; font-size: 0.65rem; border-width: 1.2px; } .menu-toggle span { width: 20px; height: 2px; margin: 2.5px 0; } .news-text-content h3 { font-size: 1rem; } }
+    @media (max-width: 450px) { .hero-headline { font-size: 2rem; } .what-we-do h2 { font-size: 1.8rem; } .cta-container h2 { font-size: 1.8rem; } .about-section .about-header-title { font-size: 1.4rem; } .about-section .about-tagline { font-size: 1rem; } .navbar { min-height: 70px; } .logo-img { height: 50px; } .navbar.scrolled .logo-img { height: 28px; } .nav-mobile-group .btn-outline { font-size: 0.6rem; padding: 0.25rem 0.5rem; } .menu-toggle span { width: 18px; height: 2px; margin: 2px 0; } .news-header h2 { font-size: 1.6rem; } .news-card-image-wrapper { height: 150px; } }
   </style>
 </head>
 <body>
@@ -1831,6 +1390,7 @@
       <div class="nav-links">
         <a href="#home">Home</a>
         <a href="#about">About</a>
+        <a href="all-news.html">News</a>
         <a href="#services">Services</a>
         <a href="#impact">Impact</a>
         <a href="#partners">Partners</a>
@@ -1839,15 +1399,12 @@
         <a href="#who-we-serve">Who We Serve</a>
         <a href="contact.html" class="contact-link">Contact</a>
         
-        <a href="login.html" class="btn-login-outline">Login</a>
+        <!-- Get Started Button in Desktop Nav -->
+        <a href="login.html" class="btn-outline"><i class="fas fa-arrow-right"></i> Get Started</a>
       </div>
 
-      <!-- MOBILE RIGHT SIDE GROUPING: Get Started (LEFT) + Hamburger (RIGHT) -->
+      <!-- MOBILE RIGHT SIDE GROUPING -->
       <div class="nav-mobile-group">
-        <!-- GET STARTED BUTTON - Now on the LEFT of hamburger -->
-        <a href="login.html" class="btn-outline"><i class="fas fa-arrow-right"></i> Get Started</a>
-
-        <!-- MOBILE MENU TOGGLER (HAMBURGER ICON) - Now on the RIGHT -->
         <div class="menu-toggle" onclick="openMenu()">
           <span></span>
           <span></span>
@@ -1856,10 +1413,10 @@
       </div>
     </header>
 
-    <!-- OVERLAY (Dark background behind the side menu) -->
+    <!-- OVERLAY -->
     <div class="overlay" id="overlay" onclick="closeMenu()"></div>
 
-    <!-- ELEGANT SIDE DRAWER (Slide-in menu) -->
+    <!-- SIDE DRAWER -->
     <div class="side-drawer" id="sideDrawer">
       <div class="close-btn" onclick="closeMenu()">
         <i class="fas fa-times"></i>
@@ -1867,6 +1424,7 @@
       
       <a href="#home" onclick="closeMenu()">Home</a>
       <a href="#about" onclick="closeMenu()">About</a>
+      <a href="all-news.html" onclick="closeMenu()">News</a>
       <a href="#services" onclick="closeMenu()">Services</a>
       <a href="#impact" onclick="closeMenu()">Impact</a>
       <a href="#partners" onclick="closeMenu()">Partners</a>
@@ -1875,10 +1433,11 @@
       <a href="#who-we-serve" onclick="closeMenu()">Who We Serve</a>
       <a href="contact.html" onclick="closeMenu()">Contact</a>
 
-      <a href="login.html" class="btn-login-outline" onclick="closeMenu()">Login</a>
+      <!-- Get Started Button in Side Drawer -->
+      <a href="login.html" class="btn-get-started" onclick="closeMenu()"><i class="fas fa-arrow-right"></i> Get Started</a>
     </div>
 
-    <!-- 1. HERO SECTION (ID: home) -->
+    <!-- 1. HERO SECTION -->
     <section class="hero-section fade-in-section" id="home">
       <div class="hero-container">
         <div class="hero-badge">
@@ -1907,7 +1466,7 @@
       </div>
     </section>
 
-    <!-- 2. MISSION & STORY (MOVED TO TOP) -->
+    <!-- 2. MISSION & STORY -->
     <div class="mission-section">
       <div class="mission-card fade-in-section">
         <div class="icon-wrap">
@@ -1941,10 +1500,9 @@
       </div>
     </div>
 
-    <!-- 3. ABOUT VERDANT BRIDGE (ID: about) -->
+    <!-- 3. ABOUT VERDANT BRIDGE -->
     <section class="about-section fade-in-section" id="about">
       
-      <!-- ADDED: The new "About" Title -->
       <h2 class="about-header-title">About</h2>
 
       <div class="about-tagline">
@@ -1964,7 +1522,69 @@
       </p>
     </section>
 
-    <!-- 4. WHY VERDANT BRIDGE (NEW SECTION) -->
+    <!-- 4. LATEST NEWS (ONLY 3 ITEMS, READ MORE WORKING) -->
+    <section class="news-section-wrapper fade-in-section" id="news">
+      <div class="news-container">
+        
+        <div class="news-header">
+          <span class="section-label"><i class="fas fa-newspaper" style="margin-right: 6px;"></i> Latest News</span>
+          <h2>Latest News</h2>
+        </div>
+
+        <div class="news-grid">
+          
+          <!-- Item 1: Seedlind -->
+          <div class="news-card fade-in-section">
+            <div class="news-card-image-wrapper">
+              <img src="seedlind.jpg" alt="Hands holding seedling">
+            </div>
+            <div class="news-text-content">
+              <div class="news-date"><i class="far fa-calendar-alt"></i> June 30, 2026</div>
+              <div class="news-category">Agriculture</div>
+              <h3>New Sustainable Farming Initiatives Launch Across East Africa</h3>
+              <p>Verdant Bridge partners with local communities to introduce sustainable farming practices, improving crop resilience and soil health for smallholder farmers.</p>
+              <a href="all-news.html" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <!-- Item 2: Fertilizers -->
+          <div class="news-card fade-in-section">
+            <div class="news-card-image-wrapper">
+              <img src="fertilizers.jpg" alt="Applying fertilizer">
+            </div>
+            <div class="news-text-content">
+              <div class="news-date"><i class="far fa-calendar-alt"></i> June 22, 2026</div>
+              <div class="news-category">Innovation</div>
+              <h3>Advancing Precision Agriculture Techniques</h3>
+              <p>Through new training programs, farmers are learning how targeted nutrient application maximizes crop output while minimizing environmental impact.</p>
+              <a href="all-news.html" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <!-- Item 3: Tractor -->
+          <div class="news-card fade-in-section">
+            <div class="news-card-image-wrapper">
+              <img src="tractor.jpg" alt="Tractor plowing fields">
+            </div>
+            <div class="news-text-content">
+              <div class="news-date"><i class="far fa-calendar-alt"></i> June 5, 2026</div>
+              <div class="news-category">Markets</div>
+              <h3>Mechanization Driving Market Growth</h3>
+              <p>With advanced machinery being introduced to rural areas, farmers are significantly reducing labor time and increasing their overall market production capacity.</p>
+              <a href="all-news.html" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="news-footer">
+          <a href="all-news.html" class="news-view-all">View All News <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. WHY VERDANT BRIDGE -->
     <div class="why-vb-wrapper fade-in-section">
       <div class="why-vb-inner">
         <div class="why-vb-header">
@@ -2003,7 +1623,7 @@
       </div>
     </div>
 
-    <!-- 5. WHAT WE DO (ID: services) -->
+    <!-- 6. WHAT WE DO -->
     <section class="what-we-do fade-in-section" id="services">
       <span class="section-label"><i class="fas fa-cog" style="margin-right: 6px;"></i> Our services</span>
       
@@ -2168,7 +1788,7 @@
       </div>
     </section>
 
-    <!-- 6. OUR IMPACT (ID: impact) - UPDATED WITH NEW CONTENT -->
+    <!-- 6. OUR IMPACT -->
     <div class="impact-section-wrapper fade-in-section" id="impact">
       <div class="impact-container">
         
@@ -2254,42 +1874,30 @@
       </div>
     </div>
 
-    <!-- 7. PARTNERS (TRANSPARENT, WHITE TEXT) (ID: partners) -->
+    <!-- 7. PARTNERS -->
     <div class="partners-section-wrapper fade-in-section" id="partners">
       <div class="partners-container">
-        
         <div class="partners-header">
           <h2>Partners</h2>
-          <p>
-            Building Strong Partnerships for Agricultural Growth<br><br>
-            Verdant Bridge believes that sustainable agricultural transformation is achieved through collaboration. We work with organizations across the agricultural value chain to improve market access, strengthen distribution networks, promote innovation, and empower farmers throughout East Africa.<br><br>
-            Whether you are an international manufacturer, distributor, development organization, government agency, or research institution, we are committed to building partnerships that create long-term value for businesses and farming communities alike.
-          </p>
+          <p>Building Strong Partnerships for Agricultural Growth<br><br>Verdant Bridge believes that sustainable agricultural transformation is achieved through collaboration. We work with organizations across the agricultural value chain to improve market access, strengthen distribution networks, promote innovation, and empower farmers throughout East Africa.<br><br>Whether you are an international manufacturer, distributor, development organization, government agency, or research institution, we are committed to building partnerships that create long-term value for businesses and farming communities alike.</p>
         </div>
 
         <span class="partners-divider">⸻</span>
 
         <div class="partners-subsection">
           <h3>Who We Partner With</h3>
-          
           <h4>International Manufacturers</h4>
           <p>Helping agricultural input manufacturers establish, grow, and expand across Africa through strategic market development and local representation.</p>
-          
           <h4>Distributors & Agro-Dealers</h4>
           <p>Connecting trusted distribution partners with leading global manufacturers while strengthening local supply networks.</p>
-          
           <h4>Farmer Cooperatives</h4>
           <p>Supporting cooperatives through improved access to quality agricultural inputs, technical knowledge, and sustainable farming solutions.</p>
-          
           <h4>NGOs & Development Organizations</h4>
           <p>Collaborating on agricultural development programs that improve food security, farmer livelihoods, and rural economic growth.</p>
-          
           <h4>Government & Public Institutions</h4>
           <p>Working alongside public agencies to support responsible agricultural development, capacity building, and market expansion initiatives.</p>
-          
           <h4>Research & Academic Institutions</h4>
           <p>Partnering with universities and research organizations to promote innovation, knowledge sharing, product validation, and sustainable agricultural practices.</p>
-          
           <h4>Financial Institutions</h4>
           <p>Supporting access to financing solutions that enable manufacturers, distributors, and farmers to invest in agricultural growth.</p>
         </div>
@@ -2315,14 +1923,12 @@
           <p>We welcome partnerships with organizations committed to advancing agriculture across Africa through innovation, collaboration, and sustainable market development.</p>
           <p style="font-weight: 500; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.4);">Let's build stronger agricultural markets together.</p>
         </div>
-
       </div>
     </div>
 
-    <!-- 8. TRAINING & ONBOARDING (TRANSPARENT) (ID: training) -->
+    <!-- 8. TRAINING & ONBOARDING -->
     <div class="training-section-wrapper fade-in-section" id="training">
       <div class="training-container">
-        
         <div class="training-header">
           <h2>Training & Onboarding</h2>
           <p>Empowering our partners and teams with the knowledge and skills needed to succeed in Africa's dynamic agricultural landscape.</p>
@@ -2346,22 +1952,18 @@
             <p>On-the-ground technical support and field demonstration programs that show farmers and partners the real-world value of new innovations.</p>
           </div>
         </div>
-
       </div>
     </div>
 
-    <!-- 9. INSIGHTS & INNOVATION (GREEN TEXT) (ID: insights) -->
+    <!-- 9. INSIGHTS & INNOVATION -->
     <div class="insights-section-wrapper fade-in-section" id="insights">
       <div class="insights-container">
-        
         <div class="insights-header">
           <h2>Insights & Innovation</h2>
           <p>Stay informed with the latest developments shaping agriculture across Africa and the world. We deliver timely insights on agrochemicals, crop nutrition, biologicals, precision agriculture, sustainability, regulations, and emerging technologies to help businesses and farmers make informed decisions.</p>
         </div>
 
         <div class="insights-grid">
-          
-          <!-- Category 1 -->
           <div class="insight-category fade-in-section">
             <h3><i class="fas fa-flask"></i> Global Agrochemical Updates</h3>
             <ul>
@@ -2372,8 +1974,6 @@
               <li>Industry announcements</li>
             </ul>
           </div>
-
-          <!-- Category 2 -->
           <div class="insight-category fade-in-section">
             <h3><i class="fas fa-microchip"></i> Agricultural Innovation</h3>
             <ul>
@@ -2384,8 +1984,6 @@
               <li>Digital agriculture</li>
             </ul>
           </div>
-
-          <!-- Category 3 -->
           <div class="insight-category fade-in-section">
             <h3><i class="fas fa-chart-bar"></i> Market Intelligence</h3>
             <ul>
@@ -2396,8 +1994,6 @@
               <li>Investment insights</li>
             </ul>
           </div>
-
-          <!-- Category 4 -->
           <div class="insight-category fade-in-section">
             <h3><i class="fas fa-microscope"></i> Research & Development</h3>
             <ul>
@@ -2407,8 +2003,6 @@
               <li>Sustainable farming innovations</li>
             </ul>
           </div>
-
-          <!-- Category 5 -->
           <div class="insight-category fade-in-section">
             <h3><i class="fas fa-leaf"></i> Stewardship & Best Practices</h3>
             <ul>
@@ -2418,8 +2012,6 @@
               <li>Environmental sustainability</li>
             </ul>
           </div>
-
-          <!-- Category 6 -->
           <div class="insight-category fade-in-section">
             <h3><i class="fas fa-book-reader"></i> Knowledge Centre</h3>
             <ul>
@@ -2431,91 +2023,75 @@
               <li>Industry reports</li>
             </ul>
           </div>
-
         </div>
       </div>
     </div>
 
-    <!-- 10. WHO WE SERVE (NEW SECTION) -->
+    <!-- 10. WHO WE SERVE -->
     <div class="who-we-serve-wrapper fade-in-section" id="who-we-serve">
       <div class="who-we-serve-container">
-        
         <div class="who-we-serve-header">
           <h2>Who We Serve</h2>
           <h3>Building Value Across the Agricultural Ecosystem</h3>
-          <p>
-            Agricultural transformation is driven by collaboration. At Verdant Bridge, we work with organizations that share our vision of creating stronger, more sustainable agricultural markets across Africa.<br><br>
-            Our integrated approach enables us to support stakeholders throughout the entire agricultural value chain, fostering partnerships that generate lasting economic, social, and environmental impact.
-          </p>
+          <p>Agricultural transformation is driven by collaboration. At Verdant Bridge, we work with organizations that share our vision of creating stronger, more sustainable agricultural markets across Africa.<br><br>Our integrated approach enables us to support stakeholders throughout the entire agricultural value chain, fostering partnerships that generate lasting economic, social, and environmental impact.</p>
         </div>
 
         <div class="who-we-serve-grid">
-          
           <div class="who-we-serve-card fade-in-section">
             <div class="icon-wrap"><i class="fas fa-industry"></i></div>
             <h4>Agricultural Manufacturers</h4>
             <p>We partner with local and international manufacturers seeking to expand into African markets. Through market intelligence, regulatory guidance, distribution development, and strategic market activation, we help agricultural innovations reach the right markets, partners, and customers with confidence.</p>
           </div>
-
           <div class="who-we-serve-card fade-in-section">
             <div class="icon-wrap"><i class="fas fa-store"></i></div>
             <h4>Distributors & Retailers</h4>
             <p>Strong distribution networks are the foundation of successful markets. We collaborate with distributors, wholesalers, retailers, and agro-dealers to strengthen supply chains, improve market reach, enhance product availability, and support sustainable commercial growth.</p>
           </div>
-
           <div class="who-we-serve-card fade-in-section">
             <div class="icon-wrap"><i class="fas fa-landmark"></i></div>
             <h4>Government Institutions</h4>
             <p>We work alongside national and regional government agencies to support agricultural development, strengthen value chains, encourage innovation, and contribute to broader economic and food security objectives through collaborative initiatives.</p>
           </div>
-
           <div class="who-we-serve-card fade-in-section">
             <div class="icon-wrap"><i class="fas fa-globe-africa"></i></div>
             <h4>Development Organizations</h4>
             <p>We partner with development agencies and international organizations implementing agricultural and rural development programs. Together, we help scale innovative solutions, strengthen market systems, and improve opportunities for farming communities.</p>
           </div>
-
           <div class="who-we-serve-card fade-in-section">
             <div class="icon-wrap"><i class="fas fa-hands-helping"></i></div>
             <h4>Non-Governmental Organizations (NGOs)</h4>
             <p>We collaborate with NGOs focused on agriculture, livelihoods, food security, climate resilience, and rural development by connecting practical agricultural solutions with communities and supporting sustainable program outcomes.</p>
           </div>
-
           <div class="who-we-serve-card fade-in-section">
             <div class="icon-wrap"><i class="fas fa-users"></i></div>
             <h4>Farmer Organizations & Cooperatives</h4>
             <p>Farmer organizations and cooperatives play a vital role in improving access to markets, knowledge, and agricultural technologies. We support these organizations through partnerships that strengthen productivity, responsible product use, market access, and long-term resilience.</p>
           </div>
-
           <div class="who-we-serve-card fade-in-section">
             <div class="icon-wrap"><i class="fas fa-chart-pie"></i></div>
             <h4>Agricultural Investors</h4>
-            <p>We work with investors seeking sustainable opportunities within Africa’s agricultural sector. By providing market intelligence, strategic insights, and trusted local partnerships, we help identify opportunities with strong long-term growth potential.</p>
+            <p>We work with investors seeking sustainable opportunities within Africa's agricultural sector. By providing market intelligence, strategic insights, and trusted local partnerships, we help identify opportunities with strong long-term growth potential.</p>
           </div>
-
           <div class="who-we-serve-card fade-in-section">
             <div class="icon-wrap"><i class="fas fa-university"></i></div>
             <h4>Financial Institutions</h4>
             <p>Access to finance is essential for agricultural development. We collaborate with banks, agricultural finance providers, and investment institutions to support initiatives that improve access to financial solutions across agricultural value chains.</p>
           </div>
-
           <div class="who-we-serve-card fade-in-section">
             <div class="icon-wrap"><i class="fas fa-flask"></i></div>
             <h4>Research & Academic Institutions</h4>
             <p>Innovation begins with research. We partner with universities, research institutions, and agricultural innovation centers to encourage knowledge exchange, support technology adoption, and bridge the gap between scientific advancement and practical application.</p>
           </div>
-
           <div class="who-we-serve-card fade-in-section">
             <div class="icon-wrap"><i class="fas fa-handshake"></i></div>
             <h4>Strategic Partners</h4>
             <p>We welcome collaboration with organizations that share our commitment to advancing agriculture across Africa. Whether through innovation, investment, policy, research, education, or market development, we believe meaningful partnerships create lasting impact and sustainable growth for all.</p>
           </div>
-
         </div>
       </div>
     </div>
 
-    <!-- 11. OUR VALUES (ID: contact) -->
+    <!-- 11. OUR VALUES -->
     <div class="values-section-wrapper fade-in-section" id="contact">
       <div class="values-container">
         <div class="values-header">
@@ -2544,67 +2120,25 @@
       </div>
     </div>
 
-    <!-- 12. THE CHALLENGE WE SOLVE (NEW SECTION) -->
+    <!-- 12. THE CHALLENGE WE SOLVE -->
     <div class="challenge-section-wrapper fade-in-section" id="challenge">
       <div class="challenge-container">
-        
         <span class="challenge-divider">⸻</span>
-
         <h2>The Challenge We Solve</h2>
-        
-        <p class="slide-in-left">
-          Africa possesses some of the world’s greatest agricultural potential. It is home to vast arable land, diverse climatic regions, rapidly growing populations, and millions of farmers whose work sustains communities, economies, and food systems. At the same time, agricultural innovation is advancing at an unprecedented pace, with new technologies, crop protection solutions, biological products, digital tools, improved seed varieties, and sustainable farming practices being developed around the world.
-        </p>
-
-        <p class="slide-in-right">
-          Yet too often, these innovations fail to achieve their intended impact—not because they lack quality or scientific merit, but because the systems required to bring them successfully into African markets are often fragmented, disconnected, or underdeveloped.
-        </p>
-
-        <p class="slide-in-left">
-          For many manufacturers, entering a new market means navigating unfamiliar regulatory environments, identifying trustworthy partners, understanding diverse farming systems, and adapting to local economic, cultural, and environmental realities. Even after products receive approval, achieving meaningful adoption remains a challenge without effective distribution networks, technical support, market education, and continuous engagement with those who ultimately use the products.
-        </p>
-
-        <p class="slide-in-right">
-          For distributors and retailers, the challenge extends beyond making products available. They must build trust with farmers, communicate product value, provide technical guidance, manage evolving market demands, and operate within increasingly competitive environments.
-        </p>
-
-        <p class="slide-in-left">
-          For farmers, access to innovation is frequently limited by information gaps, inconsistent product availability, counterfeit inputs, insufficient training, and limited access to reliable technical support. As a result, many agricultural technologies that have the potential to improve productivity, profitability, and sustainability never realize their full value in the field.
-        </p>
-
-        <p class="slide-in-right">
-          Across the agricultural value chain, these disconnected challenges create broader consequences. Manufacturers struggle to expand sustainably. Distribution networks remain fragmented. Farmers miss opportunities to improve productivity and resilience. Communities experience slower economic growth, while valuable agricultural innovations take longer to reach the people who need them most.
-        </p>
-
-        <p class="slide-in-left">
-          At Verdant Bridge, we believe these challenges are not isolated—they are interconnected. Solving them requires more than introducing products into a market. It requires developing the market itself.
-        </p>
-
-        <p class="slide-in-right">
-          That means creating the conditions where innovation can succeed. It means strengthening partnerships between manufacturers, distributors, retailers, institutions, governments, researchers, financial partners, and farming communities. It means generating meaningful market intelligence, supporting responsible product stewardship, building trusted distribution ecosystems, expanding knowledge through education and capacity building, and fostering collaboration that creates lasting value for every participant in the agricultural value chain.
-        </p>
-
-        <p class="slide-in-left">
-          Our vision extends beyond facilitating commercial transactions. We envision an Africa where agricultural innovation moves efficiently from research and manufacturing to the hands of farmers through resilient markets built on trust, knowledge, partnership, and shared prosperity.
-        </p>
-
-        <p class="slide-in-right">
-          Verdant Bridge was founded on a simple but powerful belief: when markets are thoughtfully developed, partnerships are genuinely cultivated, and knowledge is widely shared, agriculture becomes more than an industry. It becomes a catalyst for economic opportunity, food security, environmental stewardship, and sustainable development.
-        </p>
-
-        <p class="slide-in-left">
-          That is the challenge we have chosen to solve. And that is the future we are committed to building.
-        </p>
-
+        <p class="slide-in-left">Africa possesses some of the world's greatest agricultural potential. It is home to vast arable land, diverse climatic regions, rapidly growing populations, and millions of farmers whose work sustains communities, economies, and food systems.</p>
+        <p class="slide-in-right">Yet too often, these innovations fail to achieve their intended impact—not because they lack quality or scientific merit, but because the systems required to bring them successfully into African markets are often fragmented, disconnected, or underdeveloped.</p>
+        <p class="slide-in-left">For many manufacturers, entering a new market means navigating unfamiliar regulatory environments, identifying trustworthy partners, understanding diverse farming systems, and adapting to local economic, cultural, and environmental realities.</p>
+        <p class="slide-in-right">For distributors and retailers, the challenge extends beyond making products available. They must build trust with farmers, communicate product value, provide technical guidance, and operate within increasingly competitive environments.</p>
+        <p class="slide-in-left">At Verdant Bridge, we believe these challenges are not isolated—they are interconnected. Solving them requires more than introducing products into a market. It requires developing the market itself.</p>
+        <p class="slide-in-right">Our vision extends beyond facilitating commercial transactions. We envision an Africa where agricultural innovation moves efficiently from research and manufacturing to the hands of farmers through resilient markets built on trust, knowledge, partnership, and shared prosperity.</p>
       </div>
     </div>
 
-    <!-- 13. CTA SECTION (UPDATED WITH NEW TEXT AND BUTTONS) -->
+    <!-- 13. CTA SECTION -->
     <div class="cta-section-wrapper fade-in-section">
       <div class="cta-container">
-        <h2>Let’s Build Africa’s Next<br>Agricultural Success Story</h2>
-        <p>Whether you’re a global manufacturer seeking market expansion, a distributor looking for strategic partnerships, or an organization committed to agricultural transformation, Verdant Bridge is ready to help you create lasting impact.</p>
-        
+        <h2>Let's Build Africa's Next<br>Agricultural Success Story</h2>
+        <p>Whether you're a global manufacturer seeking market expansion, a distributor looking for strategic partnerships, or an organization committed to agricultural transformation, Verdant Bridge is ready to help you create lasting impact.</p>
         <div class="cta-actions">
           <a href="#partners" class="cta-btn-solid">
             Become a Partner <i class="fas fa-arrow-right"></i>
@@ -2623,7 +2157,7 @@
 
   </div>
 
-  <!-- JAVASCRIPT FOR THE MOBILE SIDE MENU & SCROLL -->
+  <!-- JAVASCRIPT -->
   <script>
     function openMenu() {
       document.getElementById("sideDrawer").classList.add("open");
@@ -2635,7 +2169,6 @@
       document.getElementById("overlay").classList.remove("open");
     }
 
-    /* JAVASCRIPT FOR SHRINKING NAVBAR ON SCROLL */
     window.addEventListener('scroll', function() {
       var navbar = document.getElementById("navbar");
       if (window.scrollY > 50) {
@@ -2645,11 +2178,7 @@
       }
     });
 
-    /* SCROLL ANIMATION TRIGGER (for Fade & Slide) */
-    const observerOptions = {
-      threshold: 0.15, // Triggers when 15% of the element is visible
-    };
-
+    const observerOptions = { threshold: 0.15 };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -2658,7 +2187,6 @@
       });
     }, observerOptions);
 
-    // Select all elements with animation classes
     const animatedElements = document.querySelectorAll('.fade-in-section, .slide-in-left, .slide-in-right');
     animatedElements.forEach((el) => observer.observe(el));
   </script>
