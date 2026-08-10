@@ -7,249 +7,49 @@
   <!-- Font Awesome Icons (free) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-      /* Matching the dark background from index.html */
-      background: linear-gradient(rgba(30, 35, 30, 0.85), rgba(30, 35, 30, 0.85)), 
-                  url('farm-bg.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed; 
-      background-repeat: no-repeat;
-      color: #1e2b2c;
-      line-height: 1.5;
-      padding-top: 120px; 
-      min-height: 100vh;
+      background: linear-gradient(rgba(30, 35, 30, 0.85), rgba(30, 35, 30, 0.85)), url('farm-bg.jpg');
+      background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat;
+      color: #1e2b2c; line-height: 1.5; padding-top: 120px; min-height: 100vh;
     }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem 4rem 2rem; }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 2rem 4rem 2rem;
-    }
-
-    /* ----- NAVBAR (MATCHING INDEX.HTML) ----- */
+    /* NAVBAR */
     .navbar {
-      display: flex;
-      justify-content: space-between; 
-      align-items: center;
-      padding: 1rem 2rem; 
-      flex-wrap: nowrap; 
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      background-color: #ffffff; /* Solid white for sub-page */
-      z-index: 9999; 
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
-      min-height: 80px;
-      border-bottom: 1px solid #e2eee9;
+      display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem;
+      flex-wrap: nowrap; position: fixed; top: 0; left: 0; width: 100%;
+      background-color: #ffffff; z-index: 9999; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      min-height: 80px; border-bottom: 1px solid #e2eee9;
     }
-
-    .logo-container {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0; 
-    }
-
-    .logo-img {
-      height: 50px; 
-      width: auto;
-      display: block;
-      filter: brightness(1) drop-shadow(0 2px 4px rgba(0,0,0,0.1));
-    }
-
-    .logo-text { display: none; }
-
-    /* ----- DESKTOP NAV LINKS ----- */
-    .nav-links {
-      display: flex;
-      gap: 1rem; 
-      align-items: center;
-      flex-wrap: wrap;
-      margin-left: auto; 
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: #1e462b; 
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.3s ease;
-      cursor: pointer; 
-    }
+    .logo-container { display: flex; align-items: center; flex-shrink: 0; }
+    .logo-img { height: 50px; width: auto; display: block; filter: brightness(1) drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
+    .nav-links { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-left: auto; }
+    .nav-links a { text-decoration: none; color: #1e462b; font-weight: 500; font-size: 0.95rem; transition: color 0.3s ease; cursor: pointer; }
     .nav-links a:hover { color: #2d6a4f; }
-
-    .btn-outline {
-      border: 1.5px solid #1e462b;
-      background: transparent;
-      padding: 0.5rem 1.2rem;
-      border-radius: 40px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #1e462b;
-      transition: all 0.3s ease;
-      cursor: pointer; 
-      white-space: nowrap; 
-    }
-    .btn-outline i { margin-right: 0.4rem; }
+    .btn-outline { border: 1.5px solid #1e462b; background: transparent; padding: 0.5rem 1.2rem; border-radius: 40px; font-weight: 600; font-size: 0.9rem; color: #1e462b; transition: all 0.3s ease; cursor: pointer; white-space: nowrap; }
     .btn-outline:hover { background: #2d6a4f; color: white; border-color: #2d6a4f; }
 
-    /* ----- MOBILE MENU (MATCHING INDEX.HTML) ----- */
-    .nav-mobile-group {
-      display: flex;
-      align-items: center;
-      margin-left: auto;
-      gap: 12px;
-      flex-shrink: 0; 
-    }
-
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      cursor: pointer;
-      padding: 5px;
-      z-index: 10001;
-      order: 2; 
-      justify-content: center; 
-    }
-    
-    .menu-toggle span {
-      display: block;
-      width: 25px;
-      height: 3px;
-      background-color: #1e462b; 
-      margin: 4px 0;
-      transition: 0.4s;
-      border-radius: 2px;
-    }
-
-    /* ----- SIDE DRAWER (MATCHING INDEX.HTML) ----- */
-    .side-drawer {
-      position: fixed;
-      top: 0;
-      right: -100%; 
-      width: 320px;
-      max-width: 85%;
-      height: 100vh;
-      background-color: rgba(250, 250, 247, 0.98); 
-      z-index: 10000;
-      box-shadow: -10px 0 30px rgba(0,0,0,0.08);
-      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      padding: 30px 25px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      border-top-left-radius: 20px;
-      border-bottom-left-radius: 20px;
-      overflow-y: auto; 
-    }
-
+    /* MOBILE */
+    .nav-mobile-group { display: flex; align-items: center; margin-left: auto; gap: 12px; flex-shrink: 0; }
+    .menu-toggle { display: none; flex-direction: column; cursor: pointer; padding: 5px; z-index: 10001; order: 2; justify-content: center; }
+    .menu-toggle span { display: block; width: 25px; height: 3px; background-color: #1e462b; margin: 4px 0; transition: 0.4s; border-radius: 2px; }
+    .side-drawer { position: fixed; top: 0; right: -100%; width: 320px; max-width: 85%; height: 100vh; background-color: rgba(250, 250, 247, 0.98); z-index: 10000; box-shadow: -10px 0 30px rgba(0,0,0,0.08); transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1); padding: 30px 25px; display: flex; flex-direction: column; gap: 5px; border-top-left-radius: 20px; border-bottom-left-radius: 20px; overflow-y: auto; }
     .side-drawer.open { right: 0; }
+    .close-btn { align-self: flex-end; font-size: 1.6rem; color: #8ca39b; cursor: pointer; margin-bottom: 20px; transition: 0.3s ease; background: #eaf6f2; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .side-drawer a { text-decoration: none; color: #1e462b; font-size: 1.1rem; font-weight: 500; padding: 14px 15px; border-radius: 12px; transition: all 0.2s ease; cursor: pointer; }
+    .side-drawer .btn-get-started { display: flex; justify-content: center; margin-top: 15px; border-radius: 50px; text-align: center; padding: 12px; font-size: 1rem; width: auto; border: 1.5px solid #2d6a4f; color: #2d6a4f; background: transparent; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+    .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background-color: rgba(15, 43, 30, 0.6); z-index: 9999; opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); backdrop-filter: blur(2px); }
 
-    .close-btn {
-      align-self: flex-end;
-      font-size: 1.6rem;
-      color: #8ca39b;
-      cursor: pointer;
-      margin-bottom: 20px;
-      transition: 0.3s ease;
-      background: #eaf6f2;
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-    }
-    .close-btn:hover {
-      color: #1f6d5c;
-      background: #d1e8df;
-      transform: rotate(90deg);
-    }
+    /* PAGE HEADER */
+    .page-header { margin-bottom: 3rem; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .page-header h1 { font-size: 3.2rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .page-header p { font-size: 1.1rem; opacity: 0.9; }
 
-    .side-drawer a {
-      text-decoration: none;
-      color: #1e462b;
-      font-size: 1.1rem;
-      font-weight: 500;
-      padding: 14px 15px;
-      border-radius: 12px;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
+    /* NEWS LIST (Fixed Layout) */
+    .news-list-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
     
-    .side-drawer a:hover {
-      background-color: #eaf6f2;
-      color: #2d6a4f;
-      padding-left: 20px;
-    }
-
-    .side-drawer .btn-get-started {
-      display: flex;
-      justify-content: center;
-      margin-top: 15px;
-      border-radius: 50px;
-      text-align: center;
-      padding: 12px;
-      font-size: 1rem;
-      width: auto;
-      border: 1.5px solid #2d6a4f;
-      color: #2d6a4f;
-      background: transparent;
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-    .side-drawer .btn-get-started:hover { background: #2d6a4f; color: white; }
-    .side-drawer .btn-get-started i { margin-right: 8px; }
-
-    /* Dark Overlay */
-    .overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      background-color: rgba(15, 43, 30, 0.6);
-      z-index: 9999;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      backdrop-filter: blur(2px);
-    }
-    .overlay.open { opacity: 1; visibility: visible; }
-
-    /* ----- PAGE HEADER ----- */
-    .page-header {
-      margin-bottom: 3rem;
-      color: #ffffff;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-    .page-header h1 {
-      font-size: 3.2rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
-    }
-    .page-header p {
-      font-size: 1.1rem;
-      opacity: 0.9;
-    }
-
-    /* ----- NEWS LIST CARDS ----- */
-    .news-list-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
     .news-card {
       background: rgba(255, 255, 255, 0.95);
       border-radius: 20px;
@@ -260,17 +60,15 @@
       display: flex;
       flex-direction: row;
       align-items: stretch;
+      height: 300px; /* Fixed height to make them perfectly aligned side-by-side */
     }
     
-    .news-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
-    }
-
-    /* Full Image Side */
+    .news-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12); }
+    
+    /* Fixed Image side (35%) */
     .news-image-wrapper {
       width: 35%;
-      min-height: 250px;
+      height: 100%;
       background-color: #e2ebe6;
       flex-shrink: 0;
     }
@@ -281,264 +79,128 @@
       display: block;
     }
 
-    /* Text Side */
+    /* Fixed Text side (65%) */
     .news-text-content {
-      padding: 2rem 2.2rem;
+      width: 65%;
+      padding: 1.8rem 2.2rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      flex: 1;
     }
 
-    .news-date {
-      font-size: 0.85rem;
-      color: #6b8a7e;
-      margin-bottom: 6px;
-    }
-    .news-date i { margin-right: 4px; }
+    .news-date { font-size: 0.85rem; color: #6b8a7e; margin-bottom: 6px; }
+    .news-category { display: inline-block; background: #eaf6f2; color: #1a5a4c; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; padding: 0.2rem 0.8rem; border-radius: 20px; margin-bottom: 0.8rem; align-self: flex-start; }
+    .news-text-content h3 { font-size: 1.4rem; font-weight: 600; color: #0f2b29; margin-bottom: 0.8rem; line-height: 1.3; }
+    .news-text-content p { color: #2f4d49; font-size: 1rem; line-height: 1.6; margin-bottom: 1.2rem; }
+    .news-read-more { color: #1f6d5c; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.5rem; transition: 0.15s; align-self: flex-start; cursor: pointer; margin-top: auto; }
 
-    .news-category {
-      display: inline-block;
-      background: #eaf6f2;
-      color: #1a5a4c;
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      padding: 0.2rem 0.8rem;
-      border-radius: 20px;
-      margin-bottom: 0.8rem;
-      align-self: flex-start;
-    }
-
-    .news-text-content h3 {
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: #0f2b29;
-      margin-bottom: 0.8rem;
-      line-height: 1.3;
-    }
-
-    .news-text-content p {
-      color: #2f4d49;
-      font-size: 1rem;
-      line-height: 1.6;
-      margin-bottom: 1.2rem;
-    }
-
-    .news-read-more {
-      color: #1f6d5c;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: 0.15s;
-      align-self: flex-start;
-      cursor: pointer;
-      margin-top: auto;
-    }
-    .news-read-more i {
-      font-size: 0.8rem;
-      transition: transform 0.15s;
-    }
-    .news-read-more:hover i { transform: translateX(4px); }
-
-    /* ----- RESPONSIVENESS ----- */
-    @media (max-width: 1050px) {
-      .nav-links { display: none; }
-      .menu-toggle { display: flex; }
-      .nav-mobile-group .btn-outline { display: flex; margin-right: 0; }
-    }
-
-    @media (max-width: 820px) {
-      .news-card { flex-direction: column; }
+    /* RESPONSIVE */
+    @media (max-width: 1050px) { .nav-links { display: none; } .menu-toggle { display: flex; } }
+    @media (max-width: 820px) { 
+      .news-card { flex-direction: column; height: auto; }
       .news-image-wrapper { width: 100%; height: 220px; }
+      .news-text-content { width: 100%; padding: 1.5rem; }
       .page-header h1 { font-size: 2.5rem; }
     }
-
-    @media (max-width: 640px) {
-      body { padding-top: 100px; }
-      .navbar { padding: 0.5rem 0.8rem; min-height: 70px; }
-      .logo-img { height: 40px; }
-      .nav-mobile-group .btn-outline { padding: 0.3rem 0.6rem; font-size: 0.65rem; }
-      .news-text-content { padding: 1.5rem; }
-      .news-text-content h3 { font-size: 1.2rem; }
-    }
-
-    @media (max-width: 450px) {
-      .page-header h1 { font-size: 2rem; }
-      .news-image-wrapper { height: 180px; }
-    }
-
+    @media (max-width: 640px) { body { padding-top: 100px; } .navbar { padding: 0.5rem 0.8rem; min-height: 70px; } .logo-img { height: 40px; } .news-text-content h3 { font-size: 1.2rem; } }
   </style>
 </head>
 <body>
-
-  <!-- NAVIGATION (Solid White) -->
   <header class="navbar">
-    <a href="index.html" class="logo-container">
-      <img src="logo.png" alt="Verdant Bridge" class="logo-img">
-      <span class="logo-text">Verdant Bridge</span>
-    </a>
-
+    <a href="index.html" class="logo-container"><img src="logo.png" alt="Verdant Bridge" class="logo-img"></a>
     <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#news">News</a>
-      <a href="index.html#services">Services</a>
-      <a href="index.html#impact">Impact</a>
-      <a href="index.html#partners">Partners</a>
-      <a href="index.html#training">Training & Onboarding</a>
-      <a href="index.html#insights">Insights & Innovation</a>
-      <a href="index.html#who-we-serve">Who We Serve</a>
-      <a href="contact.html" class="contact-link">Contact</a>
-      
+      <a href="index.html">Home</a> <a href="index.html#about">About</a> <a href="index.html#news">News</a> <a href="index.html#services">Services</a> <a href="index.html#impact">Impact</a> <a href="index.html#partners">Partners</a> <a href="index.html#training">Training & Onboarding</a> <a href="index.html#insights">Insights & Innovation</a> <a href="index.html#who-we-serve">Who We Serve</a> <a href="contact.html">Contact</a>
       <a href="login.html" class="btn-outline"><i class="fas fa-arrow-right"></i> Get Started</a>
     </div>
-
-    <div class="nav-mobile-group">
-      <div class="menu-toggle" onclick="openMenu()">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-    </div>
+    <div class="nav-mobile-group"><div class="menu-toggle" onclick="openMenu()"><span></span><span></span><span></span></div></div>
   </header>
-
-  <!-- OVERLAY -->
   <div class="overlay" id="overlay" onclick="closeMenu()"></div>
-
-  <!-- SIDE DRAWER -->
   <div class="side-drawer" id="sideDrawer">
-    <div class="close-btn" onclick="closeMenu()">
-      <i class="fas fa-times"></i>
-    </div>
-    
-    <a href="index.html" onclick="closeMenu()">Home</a>
-    <a href="index.html#about" onclick="closeMenu()">About</a>
-    <a href="index.html#news" onclick="closeMenu()">News</a>
-    <a href="index.html#services" onclick="closeMenu()">Services</a>
-    <a href="index.html#impact" onclick="closeMenu()">Impact</a>
-    <a href="index.html#partners" onclick="closeMenu()">Partners</a>
-    <a href="index.html#training" onclick="closeMenu()">Training & Onboarding</a>
-    <a href="index.html#insights" onclick="closeMenu()">Insights & Innovation</a>
-    <a href="index.html#who-we-serve" onclick="closeMenu()">Who We Serve</a>
-    <a href="contact.html" onclick="closeMenu()">Contact</a>
-
+    <div class="close-btn" onclick="closeMenu()"><i class="fas fa-times"></i></div>
+    <a href="index.html" onclick="closeMenu()">Home</a> <a href="index.html#about" onclick="closeMenu()">About</a> <a href="index.html#news" onclick="closeMenu()">News</a> <a href="index.html#services" onclick="closeMenu()">Services</a> <a href="index.html#impact" onclick="closeMenu()">Impact</a> <a href="index.html#partners" onclick="closeMenu()">Partners</a> <a href="index.html#training" onclick="closeMenu()">Training & Onboarding</a> <a href="index.html#insights" onclick="closeMenu()">Insights & Innovation</a> <a href="index.html#who-we-serve" onclick="closeMenu()">Who We Serve</a> <a href="contact.html" onclick="closeMenu()">Contact</a>
     <a href="login.html" class="btn-get-started" onclick="closeMenu()"><i class="fas fa-arrow-right"></i> Get Started</a>
   </div>
-
-  <!-- MAIN CONTENT -->
   <div class="container">
-    
-    <div class="page-header">
-      <h1>All News</h1>
-      <p>Stay informed with the latest updates and stories from Verdant Bridge.</p>
-    </div>
-
+    <div class="page-header"><h1>All News</h1><p>Stay informed with the latest updates and stories from Verdant Bridge.</p></div>
     <div class="news-list-grid">
 
       <!-- Article 1 -->
       <article class="news-card">
-        <div class="news-image-wrapper">
-          <img src="seedlind.jpg" alt="Hands holding seedling">
-        </div>
+        <div class="news-image-wrapper"><img src="seedlind.jpg" alt="Hands holding seedling"></div>
         <div class="news-text-content">
           <div class="news-date"><i class="far fa-calendar-alt"></i> June 30, 2026</div>
           <div class="news-category">Agriculture</div>
           <h3>New Sustainable Farming Initiatives Launch Across East Africa</h3>
-          <p>Verdant Bridge partners with local communities to introduce sustainable farming practices, improving crop resilience and soil health for smallholder farmers. This initiative aims to provide long-term food security for thousands of families.</p>
-          <a href="#" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+          <p>Verdant Bridge partners with local communities to introduce sustainable farming practices, improving crop resilience and soil health for smallholder farmers.</p>
+          <a href="news-1.html" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
         </div>
       </article>
 
       <!-- Article 2 -->
       <article class="news-card">
-        <div class="news-image-wrapper">
-          <img src="fertilizers.jpg" alt="Applying fertilizer">
-        </div>
+        <div class="news-image-wrapper"><img src="fertilizers.jpg" alt="Applying fertilizer"></div>
         <div class="news-text-content">
           <div class="news-date"><i class="far fa-calendar-alt"></i> June 22, 2026</div>
           <div class="news-category">Innovation</div>
           <h3>Advancing Precision Agriculture Techniques</h3>
-          <p>Through new training programs, farmers are learning how targeted nutrient application maximizes crop output while minimizing environmental impact. The workshops are being rolled out across the region.</p>
-          <a href="#" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+          <p>Through new training programs, farmers are learning how targeted nutrient application maximizes crop output while minimizing environmental impact.</p>
+          <a href="news-2.html" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
         </div>
       </article>
 
       <!-- Article 3 -->
       <article class="news-card">
-        <div class="news-image-wrapper">
-          <img src="tractor.jpg" alt="Tractor plowing fields">
-        </div>
+        <div class="news-image-wrapper"><img src="tractor.jpg" alt="Tractor plowing fields"></div>
         <div class="news-text-content">
           <div class="news-date"><i class="far fa-calendar-alt"></i> June 5, 2026</div>
           <div class="news-category">Markets</div>
           <h3>Mechanization Driving Market Growth</h3>
-          <p>With advanced machinery being introduced to rural areas, farmers are significantly reducing labor time and increasing their overall market production capacity, leading to higher profits for local communities.</p>
-          <a href="#" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+          <p>With advanced machinery being introduced to rural areas, farmers are significantly reducing labor time and increasing their overall market production capacity.</p>
+          <a href="news-3.html" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
         </div>
       </article>
 
       <!-- Article 4 -->
       <article class="news-card">
-        <div class="news-image-wrapper">
-          <img src="maize.jpg" alt="Pile of harvested corn">
-        </div>
+        <div class="news-image-wrapper"><img src="maize.jpg" alt="Pile of harvested corn"></div>
         <div class="news-text-content">
           <div class="news-date"><i class="far fa-calendar-alt"></i> May 28, 2026</div>
           <div class="news-category">Harvest</div>
           <h3>Record Maize Yields Boost Local Economies</h3>
-          <p>Thanks to improved seed varieties and better farming techniques implemented by Verdant Bridge partners, local communities are celebrating a massive bumper harvest this season.</p>
-          <a href="#" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+          <p>Thanks to improved seed varieties and better farming techniques, local communities are celebrating a massive bumper harvest this season.</p>
+          <a href="news-4.html" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
         </div>
       </article>
 
       <!-- Article 5 -->
       <article class="news-card">
-        <div class="news-image-wrapper">
-          <img src="farmers.jpg" alt="Group working in the corn field">
-        </div>
+        <div class="news-image-wrapper"><img src="farmers.jpg" alt="Group working in the corn field"></div>
         <div class="news-text-content">
           <div class="news-date"><i class="far fa-calendar-alt"></i> May 15, 2026</div>
           <div class="news-category">Community</div>
           <h3>Cooperative Farming Strengthens Rural Ties</h3>
-          <p>Local farmers gather in collaborative field efforts, sharing knowledge and labor to ensure the entire community's crops thrive through the season. These bonds are vital for rural resilience.</p>
-          <a href="#" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+          <p>Local farmers gather in collaborative field efforts, sharing knowledge and labor to ensure the entire community's crops thrive through the season.</p>
+          <a href="news-5.html" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
         </div>
       </article>
 
       <!-- Article 6 -->
       <article class="news-card">
-        <div class="news-image-wrapper">
-          <img src="work.jpg" alt="Using a threshing machine">
-        </div>
+        <div class="news-image-wrapper"><img src="work.jpg" alt="Using a threshing machine"></div>
         <div class="news-text-content">
           <div class="news-date"><i class="far fa-calendar-alt"></i> May 8, 2026</div>
           <div class="news-category">Technology</div>
           <h3>Threshing Machines Streamline Post-Harvest</h3>
-          <p>New mechanized threshers are helping farmers process their harvests in record time, reducing post-harvest losses and ensuring grains reach the market much faster than traditional methods.</p>
-          <a href="#" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
+          <p>New mechanized threshers are helping farmers process their harvests in record time, reducing waste and ensuring grains reach the market faster.</p>
+          <a href="news-6.html" class="news-read-more">Read more <i class="fas fa-arrow-right"></i></a>
         </div>
       </article>
 
     </div>
   </div>
-
-  <!-- JAVASCRIPT -->
   <script>
-    function openMenu() {
-      document.getElementById("sideDrawer").classList.add("open");
-      document.getElementById("overlay").classList.add("open");
-    }
-
-    function closeMenu() {
-      document.getElementById("sideDrawer").classList.remove("open");
-      document.getElementById("overlay").classList.remove("open");
-    }
+    function openMenu() { document.getElementById("sideDrawer").classList.add("open"); document.getElementById("overlay").classList.add("open"); }
+    function closeMenu() { document.getElementById("sideDrawer").classList.remove("open"); document.getElementById("overlay").classList.remove("open"); }
   </script>
-
 </body>
 </html>
